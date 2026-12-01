@@ -66,19 +66,21 @@
     },
     "mori-daybed": {
       "guide_html": "guides/mori-daybed.html",
-      "drive_file_id": "14tYQf-N8bQmFTyFQkN6G05OWn2Sno9YU",
-      "drive_title": "모리 데이베드 시리즈_조립도 및 부품도26.3.4.pdf",
-      "last_modified": "2026-03-04T01:36:58Z",
-      "pages": 5,
-      "alternate_file_ids": ["199XoJ3ereL0LQxKcbbH9MW62JJyPGmyo"],
-      "alternate_note": "199XoJ3 = 같은 시리즈 구버전 13pp (모리 데이베드 시리즈_조립도 및 부품도 (1).pdf). 자동 routine이 신규로 잡지 않도록 등록."
+      "drive_file_id": "1pp-O8WuCkWRSDuYpaWFL_WXoqoHDDRXw",
+      "drive_title": "모리 데이베드 시리즈_조립도 및 부품도 26.09.21.pdf",
+      "last_modified": "2026-09-04T06:43:21.958Z",
+      "pages": 11,
+      "alternate_file_ids": [],
+      "note": "2026-12-01 제품기획팀 확정. 조립도 및 부품도 11쪽"
     },
     "mori-family": {
       "guide_html": "guides/mori-family.html",
-      "drive_file_id": "1cOaOiWnAXBeJxF03MghDQASGaAr6yWzi",
-      "drive_title": "모리 패밀리침대_조립도 및 부품도.pdf",
-      "last_modified": "2026-05-19T06:55:18Z",
-      "pages": 13
+      "drive_file_id": "1Zg3GvbJGFFuM1HeTVwKGqF86RSwGzGJK",
+      "drive_title": "모리 패밀리침대_조립도 및 부품도 26.09.21.pdf",
+      "last_modified": "2026-09-04T06:41:55.354Z",
+      "pages": 14,
+      "alternate_file_ids": [],
+      "note": "2026-12-01 제품기획팀 확정. 조립도 및 부품도 14쪽"
     },
     "buddy-daybed": {
       "guide_html": "guides/buddy-daybed.html",
@@ -108,7 +110,9 @@
       "last_modified": "2026-07-30T00:50:52.031Z",
       "pages": 40,
       "note": "2026-07-30 진도→태경 이관 설계변경. 32pp→40pp. 파일 교체.",
-      "alternate_file_ids": ["18K4-EQUlRdHgzwfW6LcSFG95slry8Tz8"],
+      "alternate_file_ids": [
+        "18K4-EQUlRdHgzwfW6LcSFG95slry8Tz8"
+      ],
       "alternate_note": "18K4-EQU = 구버전 (진도 공급) 32pp. 재고 소진까지 병행. 이미지: assets/img/steps/lund-library-jindo/"
     },
     "robin": {
@@ -119,7 +123,7 @@
       "pages": null,
       "note": "pptx — 단계 이미지 미생성"
     },
-"dear": {
+    "dear": {
       "guide_html": "guides/dear.html",
       "drive_file_id": null,
       "drive_title": "디어 (PDF 없음 - 영상 중심)",
@@ -127,7 +131,7 @@
       "pages": null,
       "note": "원본은 영상 + 이미지만"
     },
-"curve": {
+    "curve": {
       "guide_html": "guides/curve.html",
       "drive_file_id": null,
       "drive_title": "커브 (영상 + 이미지)",
@@ -135,17 +139,18 @@
       "pages": null,
       "note": "영상 중심"
     },
-"odd": {
+    "odd": {
       "guide_html": "guides/odd.html",
-      "drive_file_id": "1w2RjsnXvjJRnwLmRa59wK6PHnXuKh6F7",
-      "drive_title": "호텔셋업 모듈형_조립도.pdf",
-      "last_modified": "2026-09-21T10:16:36.677Z",
-      "pages": 21,
-      "note": "2026-07-24 신규 추가. ODD BED FRAME 모듈형. 부품도 별도 PDF: 1U-WJqRaFpOPp9vH6PthW3LAw3olvOrW4 (29pp). 2026-09-07 이미지 재생성 (파일 변경 감지). 2026-09-14 이미지 재생성 (조립도 19pp→20pp 변경, 부품도 수정 감지). 2026-09-28 이미지 재생성 (조립도 20pp→21pp 변경 감지). 2026-11-16 primary 파일 trashed 최초 감지 (GitHub Issue #29). 현재 폴더에는 오드_조립도_260915/261016(가로) + 오드_부품도_260915/261016(가로) 4개 파일로 대체됨 — 사람 검토 후 ID 갱신 필요.",
-      "alternate_file_ids": ["1U-WJqRaFpOPp9vH6PthW3LAw3olvOrW4"],
-      "alternate_note": "1U-WJqRa = 박스별 부품도 (29pp)"
+      "drive_file_id": "1WPsKz7RNVdnBebn47hvwRtXqk6bbzJka",
+      "drive_title": "오드_조립도_261029.pdf",
+      "last_modified": "2026-10-29T09:46:04.203Z",
+      "pages": 19,
+      "note": "2026-12-01 제품기획팀 확정. 조립도 19쪽, 부품도 29쪽",
+      "alternate_file_ids": [
+        "12FMcZ8XPa40_BEl18DWjm8lIMi6u_vgS"
+      ]
     },
-"imported-bed": {
+    "imported-bed": {
       "guide_html": "guides/imported-bed.html",
       "drive_file_id": "16uwO5bkHqe31EI8Ih6UH7jTnvEroWK1v",
       "drive_title": "수입 3종  구분.xlsx",
