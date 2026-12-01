@@ -941,3 +941,14 @@ img { max-width: 100%; display: block; }
   .toc ol { columns: 1; }
   .topnav { display: none; }
 }
+.card[hidden], .section[hidden] { display: none !important; }
+.field-sheet { display: block; color: #445249; font-size: .9rem; margin: .4rem 0 .8rem; }
+.field-results { margin: 0.6rem 0; font-size: 0.95rem; }
+.field-results:empty { display: none; }
+.field-nav { max-width: 860px; margin: 0 auto; padding: 12px 20px; display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.field-nav select { font: inherit; min-height: 44px; max-width: 100%; padding: 6px 10px; color: #242b29; background: white; border: 1px solid #8a9791; border-radius: 8px; }
+.field-variants { display: flex; flex-wrap: wrap; gap: 6px; }
+.field-variants a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #244c41; border: 1px solid #a5b6af; border-radius: 8px; text-decoration: none; }
+.field-variants [aria-current] { background: #244c41; color: white; }
+.field-target { scroll-margin-top: 6rem; }
+@media print { .field-nav, .field-results { display: none; } }

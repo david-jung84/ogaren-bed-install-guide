@@ -480,30 +480,7 @@
   </div>
 </footer>
 
-<script>
-  // Simple search filter
-  const $search = document.getElementById('search');
-  const $cards = document.querySelectorAll('.card');
-  const $sections = document.querySelectorAll('.section');
-
-  $search.addEventListener('input', () => {
-    const q = $search.value.trim().toLowerCase();
-    if (!q) {
-      $cards.forEach(c => c.style.display = '');
-      $sections.forEach(s => s.style.display = '');
-      return;
-    }
-    $cards.forEach(c => {
-      const data = (c.dataset.search || '') + ' ' + c.textContent;
-      c.style.display = data.toLowerCase().includes(q) ? '' : 'none';
-    });
-    // Hide sections with no visible cards
-    $sections.forEach(s => {
-      const visible = [...s.querySelectorAll('.card')].some(c => c.style.display !== 'none');
-      s.style.display = visible ? '' : 'none';
-    });
-  });
-</script>
+<script src="assets/field-guide.js" defer></script>
 
 </body>
 </html>
