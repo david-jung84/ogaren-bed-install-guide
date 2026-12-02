@@ -1,150 +1,21 @@
-# 주간 자동 검증 — Claude 실행 절차서
+# 침대 설치가이드 주간 점검
 
-이 문서는 **Claude의 scheduled task가 매주 실행될 때 따라야 할 절차**입니다.
+매주 월요일 09:00 KST에 `origin/automation/weekly-guide-check`의 검사기와 배포 지문을 사용한다. 제품 ID와 분류 원장 `_inventory.json`은 매회 `origin/main`에서 읽는다. 두 커밋을 따로 기록하고 검사 파일과 원장을 임시 폴더에서 조합한다. 공개 사이트는 main에서 서비스된다. 대상 루트는 원장의 `_meta.drive_root`다. 그 아래 브랜드와 품목별 폴더 전체를 재귀 조회한다. 폴더명과 정렬용 번호는 변경될 수 있다.
 
-## 트리거
+## 자료 수집
 
-- **주기**: 매주 월요일 09:00 KST
-- **타겟 폴더**: `https://drive.google.com/drive/u/1/folders/1YSGhzk1HySn2T-f8LfWMp4lwayj0ajZa`
-  (folder_id: `1YSGhzk1HySn2T-f8LfWMp4lwayj0ajZa`)
-- **작업 위치**: `C:\Users\USER\Desktop\오가렌_DX\침대_설치가이드\`
-
-## 절차
-
-### 1. Drive 폴더 스캔
-
-Google Drive MCP로 다음 폴더와 모든 하위 폴더를 재귀 스캔:
-
-```
-parentId = '1YSGhzk1HySn2T-f8LfWMp4lwayj0ajZa'
-```
-
-하위 폴더 (재귀 필요):
-- 프레임 / 매트리스
-- 그 아래 누어_1인 가구 / 슬립퍼_패브릭 / 슬립퍼_기성품 / 토들즈_유아동 / 책장&교구장
-- 그 아래 룬드, 룬드빅, 디어, 하디, 모리 등 개별 제품 폴더
-
-각 파일에서 추출:
-- `id` (Google Drive file ID)
-- `title`
-- `mimeType`
-- `modifiedTime`
-- 부모 폴더 이름
-
-### 2. scan_result.json 작성
+각 폴더에서 마지막 페이지까지 확인하고, 접근 실패나 `incompleteSearch`가 발생하면 조회를 미완료로 표시한다. 각 파일의 ID, 이름(title 또는 name), mimeType, modifiedTime, 제공되는 sha256Checksum과 md5Checksum을 수집한다. 단축키는 대상 PDF의 대용으로 사용하지 않는다. 일부 파일 형식만 조회했을 때도 미완료로 표시한다.
 
 ```json
-{
-  "scanned_at": "2026-MM-DDTHH:MM:SS+09:00",
-  "files": [
-    {"id": "...", "title": "...", "mimeType": "...",
-     "modifiedTime": "...", "parentTitle": "..."},
-    ...
-  ]
-}
+{"drive_root":"1YSGhzk1HySn2T-f8LfWMp4lwayj0ajZa","scanned_at":"2026-12-02T09:00:00+09:00","complete":true,"errors":[],"files":[{"id":"예시","name":"예시.pdf","mimeType":"application/pdf"}]}
 ```
 
-저장 위치: `C:\Users\USER\Desktop\오가렌_DX\침대_설치가이드\scan_result.json`
+`complete`는 대상 루트와 모든 자식 폴더의 페이지를 다 읽었을 때만 true다. 반환된 다음 페이지 토큰은 끝까지 따라간다. 조회 실패·중단 시 오류를 errors에 남긴다. 과거 형식의 스캔에는 이 근거가 없으므로 새로 조회한다.
 
-### 3. 변경 감지
+## 결과 사용
 
-```bash
-cd "C:\Users\USER\Desktop\오가렌_DX\침대_설치가이드"
-python _weekly_check.py --scan scan_result.json
-```
+`python _weekly_check.py --scan scan_result.json`은 `_change_report.md`를 만든다. 종료코드 0은 후속 조치 없음, 1은 보고서 검토, 2는 조회 또는 기준 원장 검증 실패다. 2이면 재변환과 단종 판단을 보류한다. 1이면 해당 항목과 ID를 확인한다. 파일명, 폴더나 수정 시각만 바뀐 자료의 공개본은 유지한다. 전체 조회에서 파일이 보이지 않으면 이동, 권한, 교체본을 확인한다. 신규 파일과 누락을 기존 가이드 교체 또는 삭제의 승인으로 사용하지 않는다. 동일한 신규·누락 건은 기존 이슈의 ID와 대조한다.
 
-결과:
-- `_change_report.md` 생성 — 사람이 읽을 변경 보고서
-- exit code 0 = 변경 없음 / 1 = 변경 있음
+공개 중인 PDF를 구성하는 주 도면과 부품도는 ID와 바이트 지문으로 각각 비교한다. 참고 대체본, 영상 기반 가이드, Google 문서와 PPTX, 과거 지문 없는 자료는 별도로 표시한다. `_published_sources.json`은 실제 발행에 사용한 파일만 담는다. 첫 기준은 main d0f0ee957e248608f4a3ede00322f0cf72249348의 오드 조립도·부품도, 모리 데이베드·패밀리베드다. Drive 원본의 ID와 SHA-256 접두부가 해당 페이지의 원본 링크 및 그림 경로와 일치한다. 다른 제품은 현재 Drive 파일의 지문을 과거 배포본으로 소급하지 않는다.
 
-### 4. 변경 사항 처리
-
-`_change_report.md`를 읽고 카테고리별로 처리:
-
-#### 🔄 수정됨 (modified) — 자동 처리
-
-기존 file_id 그대로지만 `modifiedTime`이 바뀐 경우:
-
-1. 해당 PDF를 Drive MCP로 다시 다운로드 (base64 → `.pdf`)
-2. `python _render_guide_pages.py <pdf> <slug> [--prefix assembly-|parts-]`
-   → `assets/img/steps/<slug>/page-NN.jpg` (여백 크롭 전체 페이지)
-   + 2단 페이지는 `page-NN-L.jpg` / `page-NN-R.jpg` 자동 생성 (고해상도, 대비 보정)
-   ※ 오드는 조립도 `--prefix assembly-`, 부품도 `--prefix parts-` 두 번 실행
-3. `python _inject_split_images.py guides/<slug>.html`
-   → step-img 가 가리키는 페이지에 L/R 이 있으면 두 장으로 교체 (멱등)
-4. 페이지 수가 바뀌면 `guides/<slug>.html` 갤러리(`.ref-grid`)와 "총 N 페이지" 문구 갱신
-5. `python _weekly_check.py --scan scan_result.json --apply` 로 inventory 갱신
-
-#### 🆕 새로 추가됨 (added) — 사람 검토 필요
-
-inventory에 없는 새 PDF가 발견된 경우:
-
-1. **자동으로 하지 말 것** — 사람이 다음을 결정해야 함:
-   - 새 제품인지 vs 기존 제품의 새 버전인지
-   - 가이드 슬러그 / 제목 / 시리즈 카테고리
-   - 어떤 단계 텍스트를 쓸지
-
-2. 대신 GitHub Issue를 만들거나 보고서에 명확히 적어 사용자에게 알림:
-   ```
-   📨 사용자 알림:
-   "새 제품 PDF가 감지되었습니다 — 검토 후 가이드 추가 여부 결정 필요"
-   - 제목: ...
-   - 폴더: ...
-   ```
-
-#### 🗑️ 단종됨 (removed) — 사람 검토 필요
-
-inventory에 있던 file_id가 Drive에 없는 경우:
-
-1. **즉시 삭제하지 말 것** — 다른 폴더로 이동했을 수도, 일시 오류일 수도 있음
-2. 첫 감지 시: 보고서에 기록만 하고 **2주 연속 감지될 때 archive 처리**
-3. archive 처리 시:
-   - `index.html`에서 카드 제거 (또는 "단종" 배지 추가)
-   - `guides/<slug>.html`은 보존 (URL 영구성 유지)
-   - inventory의 해당 항목에 `"archived": true` 추가
-
-### 5. Git commit + push
-
-```bash
-git add -A
-git commit -m "chore: 주간 검증 [YYYY-MM-DD] — 수정 N건 / 신규 N건 / 단종 N건
-
-Co-Authored-By: Claude Opus 4.7 (1M context) <noreply@anthropic.com>"
-git push
-```
-
-GitHub Pages가 자동으로 재배포 → 사용자에게 별도 알림 불필요.
-
-### 6. 사용자에게 보고
-
-변경이 있었던 경우, 다음 형식으로 사용자에게 메시지:
-
-```
-주간 검증 [YYYY-MM-DD] 완료.
-
-🔄 자동 처리: N건 (이미지 재변환 + push 완료)
-🆕 새 제품 검토 필요: N건
-🗑️ 단종 검토 필요: N건
-
-상세 보고서: _change_report.md
-```
-
-변경 없는 경우:
-
-```
-주간 검증 [YYYY-MM-DD] 완료. 변경 없음.
-```
-
-## 위험 가드레일
-
-- **자동으로 카드/페이지를 삭제하지 말 것** — 항상 사람 검토 후
-- **새 제품을 빈 가이드로 자동 추가하지 말 것** — 내용 없는 가이드가 사이트에 노출되면 안 됨
-- **git push는 변경이 있을 때만**
-- **PDF 다운로드 실패 시 inventory를 변경하지 말 것** — 다음 주 재시도
-
-## 수동 실행 (테스트)
-
-스케줄 없이 수동으로 검증을 돌리려면:
-
-1. Google Drive를 직접 보면서 scan_result.json을 수동 작성, 또는
-2. Claude에게 `@_WEEKLY_CHECK.md 절차로 지금 한번 검증해 줘` 라고 요청
+`--apply`는 점검 보고서만 작성한다. 실제 원본이 바뀌면 승인된 옵션 및 해당 가이드의 페이지 순서와 부품도를 대조한다. 발행 시 사용한 파일 ID와 지문을 검증하고 해당 페이지와 같은 변경에 기준 지문을 저장한다. 공개본 반영에 실패한 변경은 미완료로 기록한다. 최신 조회 일시는 점검 보고서에서 확인한다.

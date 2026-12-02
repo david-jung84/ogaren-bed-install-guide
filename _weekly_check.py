@@ -1,212 +1,179 @@
-"""
-주간 자동 검증 헬퍼.
-
-이 스크립트는 직접 Google Drive에 접근하지 않습니다 — Claude가 매주 schedule된
-시점에 Drive MCP로 폴더를 스캔한 후, scan_result.json을 만들어서 이 스크립트로
-넘기는 흐름입니다.
-
-사용법:
-    python _weekly_check.py --scan scan_result.json
-
-scan_result.json 포맷:
-    {
-      "scanned_at": "2026-05-28T09:00:00+09:00",
-      "files": [
-        {"id": "...", "title": "...", "modifiedTime": "...", "mimeType": "...",
-         "parentTitle": "..."},
-        ...
-      ]
-    }
-
-출력:
-    - _change_report.md (사람이 검토할 변경 보고서)
-    - _inventory.json (자동 업데이트)
-    - terminal에 요약 출력
-"""
-import sys, io
-sys.stdout = io.TextIOWrapper(sys.stdout.buffer, encoding="utf-8")
-sys.stderr = io.TextIOWrapper(sys.stderr.buffer, encoding="utf-8")
-
+"""Compare a recursive Drive scan to the sources of the published guides."""
 import argparse
-import json
-import re
+from collections import defaultdict
 from datetime import datetime
+import json
 from pathlib import Path
+import re
+import sys
+from tempfile import NamedTemporaryFile
+
 
 ROOT = Path(__file__).resolve().parent
-INV_PATH = ROOT / "_inventory.json"
-REPORT_PATH = ROOT / "_change_report.md"
+LABELS = {
+    "changed": "배포 PDF와 내용 다름 (검토 대상)",
+    "review": "원본 또는 지문 확인 필요",
+    "missing": "전체 조회에서 찾지 못한 원본",
+    "new": "미등록 설치 PDF",
+    "same": "배포본과 지문 일치",
+    "legacy": "기록 시각 일치, 배포 당시 지문 없음",
+    "alternate": "참고 대체본",
+    "manual": "Drive ID 없이 별도 관리",
+}
+ACTION = ("changed", "review", "missing", "new")
+DIGESTS = (("sha256Checksum", 64), ("md5Checksum", 32))
 
 
-def load_inventory():
-    return json.loads(INV_PATH.read_text(encoding="utf-8"))
+def read_json(path):
+    return json.loads(path.read_text(encoding="utf-8-sig"))
 
 
-def save_inventory(inv):
-    INV_PATH.write_text(json.dumps(inv, ensure_ascii=False, indent=2), encoding="utf-8")
+def checked_time(value):
+    if not isinstance(value, str):
+        return False
+    try:
+        return datetime.fromisoformat(value.replace("Z", "+00:00")).tzinfo is not None
+    except ValueError:
+        return False
 
 
-def slugify(title: str) -> str:
-    """제품명에서 슬러그 추론. 한글 제품명은 영문 변환이 어려우니 보수적으로."""
-    s = title.lower()
-    s = re.sub(r"[^\w가-힣\-]+", "-", s)
-    s = re.sub(r"-+", "-", s).strip("-")
-    return s[:60]
+def validated_files(scan, root):
+    if not root or scan.get("drive_root") != root or scan.get("complete") is not True:
+        raise ValueError("Drive 루트 또는 전체 조회 완료 증거 없음")
+    if scan.get("errors") != [] or scan.get("nextPageToken") or scan.get("incompleteSearch"):
+        raise ValueError("실패한 조회 또는 남은 페이지가 있음")
+    if not checked_time(scan.get("scanned_at")):
+        raise ValueError("조회 시각 또는 시간대 누락")
+    files = scan.get("files")
+    if not isinstance(files, list) or not files:
+        raise ValueError("빈 파일 목록, 폴더 접근 범위 재확인 필요")
+    by_id = {}
+    for row in files:
+        if not isinstance(row, dict) or not all(
+            isinstance(value, str) and value.strip() for value in
+            (row.get("id"), row.get("mimeType"), row.get("title") or row.get("name"))
+        ):
+            raise ValueError("파일 ID, 이름 또는 형식 누락")
+        if row["id"] in by_id:
+            raise ValueError("파일 ID 중복, 스캔을 다시 확인")
+        by_id[row["id"]] = row
+    return by_id
 
 
-def is_installation_file(file):
-    """설치/조립/부품도 관련 파일인지 휴리스틱 판단."""
-    t = file.get("title", "").lower()
-    keywords = ["조립도", "조립", "부품도", "설치", "주의사항", "조립영상", "설치영상"]
-    return any(k in t for k in keywords)
-
-
-def is_pdf(file):
-    return file.get("mimeType") == "application/pdf"
-
-
-def find_match(file, tracked):
-    """기존 inventory에서 같은 file_id를 가진 항목 찾기.
-    primary drive_file_id뿐 아니라 alternate_file_ids(같은 시리즈 다른 버전)도 매칭."""
-    fid = file.get("id")
-    for slug, entry in tracked.items():
-        if entry.get("drive_file_id") == fid:
-            return slug, entry
-        if fid in (entry.get("alternate_file_ids") or []):
-            return slug, entry  # alternate 매칭 — 신규로 잡지 않음
-    return None, None
-
-
-def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--scan", required=True, help="scan_result.json from Drive MCP scan")
-    ap.add_argument("--apply", action="store_true",
-                    help="변경 사항을 inventory.json에 즉시 반영")
-    args = ap.parse_args()
-
-    scan = json.loads(Path(args.scan).read_text(encoding="utf-8"))
-    inv = load_inventory()
-    tracked = inv["tracked"]
-    scanned_at = scan.get("scanned_at", datetime.now().isoformat(timespec="seconds"))
-
-    # 분류
-    pdfs_in_drive = {f["id"]: f for f in scan["files"] if is_pdf(f)}
-    all_files_by_id = {f["id"]: f for f in scan["files"]}
-
-    added = []        # Drive에 새로 추가된 PDF (inventory에 없음)
-    modified = []     # 같은 file_id지만 modifiedTime 변경 → 재변환 필요
-    removed = []      # inventory에 있지만 Drive에 없음 (단종)
-    unchanged = []    # 동일 — 그대로 두기
-
-    # 1) 새/변경 감지
-    seen_inv_ids = set()
-    for fid, file in pdfs_in_drive.items():
-        slug, entry = find_match(file, tracked)
-        if slug is None:
-            # inventory에 없음 → 새 파일 후보
-            if is_installation_file(file):
-                added.append(file)
-        else:
-            seen_inv_ids.add(fid)
-            entry_mt = entry.get("last_modified")
-            drive_mt = file.get("modifiedTime")
-            if entry_mt != drive_mt:
-                modified.append({
-                    "slug": slug, "file": file,
-                    "old_modified": entry_mt, "new_modified": drive_mt
-                })
-            else:
-                unchanged.append(slug)
-
-    # 2) 단종 감지 — inventory에 있는데 Drive에 없음
-    for slug, entry in tracked.items():
-        fid = entry.get("drive_file_id")
-        if not fid:
+def pdf_status(file, evidence):
+    if file["mimeType"] != "application/pdf":
+        return "review"
+    comparisons = set()
+    for key, size in DIGESTS:
+        if file.get(key) is None:
             continue
-        if fid not in all_files_by_id and fid not in seen_inv_ids:
-            removed.append({"slug": slug, "entry": entry})
+        value = file[key]
+        if not isinstance(value, str) or not re.fullmatch(f"[a-fA-F0-9]{{{size}}}", value):
+            return "review"
+        comparisons.add(value.lower() == evidence[key])
+    if comparisons == {True}:
+        return "same"
+    if comparisons == {False}:
+        return "changed"
+    return "review"
 
-    # 3) 보고서 작성
-    lines = [
-        f"# 침대 설치가이드 — 주간 변경 보고서",
-        f"",
-        f"- **검증 일시**: {scanned_at}",
-        f"- **이전 검증**: {inv['_meta'].get('last_check', '없음')}",
-        f"- **추적 중**: {len(tracked)}개 가이드",
-        f"",
-        f"## 요약",
-        f"",
-        f"| 구분 | 갯수 |",
-        f"|---|---|",
-        f"| 🆕 새로 추가된 PDF | **{len(added)}** |",
-        f"| 🔄 수정됨 (재변환 필요) | **{len(modified)}** |",
-        f"| 🗑️ 단종 (Drive에서 사라짐) | **{len(removed)}** |",
-        f"| ✓ 변경 없음 | {len(unchanged)} |",
-        f"",
-    ]
 
-    if added:
-        lines += ["## 🆕 새로 추가된 PDF", ""]
-        for f in added:
-            lines += [
-                f"- **{f['title']}**",
-                f"  - file_id: `{f['id']}`",
-                f"  - modified: {f.get('modifiedTime', 'n/a')}",
-                f"  - parent: {f.get('parentTitle', 'unknown')}",
-                f"  - **액션**: 가이드 페이지 신규 생성 필요",
-                f"  - 제안 슬러그: `{slugify(f['title'])}`",
-                "",
-            ]
+def classify(scan, inventory, published):
+    tracked = inventory["tracked"]
+    files = validated_files(scan, inventory["_meta"]["drive_root"])
+    rows = defaultdict(list)
+    owners = defaultdict(set)
+    for slug, item in tracked.items():
+        primary = item.get("drive_file_id")
+        if not primary:
+            rows["manual"].append(slug)
+        for fid in filter(None, [primary, *item.get("alternate_file_ids", [])]):
+            owners[fid].add(slug)
 
-    if modified:
-        lines += ["## 🔄 수정됨 — 이미지 재변환 필요", ""]
-        for m in modified:
-            lines += [
-                f"- **{m['slug']}** ({m['file']['title']})",
-                f"  - 이전: {m['old_modified']}",
-                f"  - 현재: {m['new_modified']}",
-                f"  - **액션**: PDF 재다운로드 + 페이지 이미지 재생성",
-                "",
-            ]
+    if owners and owners.keys().isdisjoint(files):
+        raise ValueError("등록된 원본이 한 건도 보이지 않아 루트와 권한 확인 필요")
 
-    if removed:
-        lines += ["## 🗑️ Drive에서 사라진 파일 (단종 가능성)", ""]
-        for r in removed:
-            lines += [
-                f"- **{r['slug']}** ({r['entry'].get('drive_title')})",
-                f"  - file_id: `{r['entry'].get('drive_file_id')}`",
-                f"  - **액션**: 가이드 페이지 archive/제거 검토 — 다른 폴더로 이동했을 수도 있음",
-                "",
-            ]
+    for fid, evidence in published.items():
+        if (evidence["guide"] not in owners.get(fid, set())
+                or any(not re.fullmatch(f"[a-f0-9]{{{size}}}", evidence.get(key, ""))
+                       for key, size in DIGESTS)):
+            raise ValueError("배포 지문과 현재 제품 ID 연결을 다시 확인")
 
-    if not (added or modified or removed):
-        lines += ["## ✓ 변경 없음", "", "Drive 폴더가 이전 검증 이후 변경되지 않았습니다."]
+    for fid, slugs in owners.items():
+        if len(slugs) != 1:
+            rows["review"].append(f"{', '.join(sorted(slugs))} / 중복 등록 ID {fid}")
+            continue
+        slug, = slugs
+        item = tracked[slug]
+        file = files.get(fid)
+        if fid != item.get("drive_file_id") and fid not in published:
+            if file:
+                rows["alternate"].append(f"{slug} / {fid}")
+            continue
+        if not file:
+            status = "missing"
+        elif fid in published:
+            status = pdf_status(file, published[fid])
+        elif (item.get("drive_title") or "").lower().endswith(".pdf") and file["mimeType"] != "application/pdf":
+            status = "review"
+        elif checked_time(file.get("modifiedTime")) and file["modifiedTime"] == item.get("last_modified"):
+            status = "legacy"
+        else:
+            status = "review"
+        rows[status].append(f"{slug} / {fid}")
 
-    REPORT_PATH.write_text("\n".join(lines), encoding="utf-8")
-    print(f"\n📄 보고서: {REPORT_PATH.relative_to(ROOT)}")
+    for fid, file in files.items():
+        name = file.get("title") or file.get("name")
+        if fid not in owners and file["mimeType"] == "application/pdf":
+            if any(k in name for k in ("조립", "부품도", "설치", "주의사항")):
+                rows["new"].append(f"{name} / {fid}")
+    return rows
 
-    # 4) 자동 적용 (--apply)
-    if args.apply and modified:
-        for m in modified:
-            tracked[m["slug"]]["last_modified"] = m["new_modified"]
-        inv["_meta"]["last_check"] = scanned_at[:10]
-        save_inventory(inv)
-        print(f"✓ inventory.json 업데이트 — last_modified {len(modified)}건")
 
-    # 5) 터미널 요약
-    print(f"\n=== 주간 검증 결과 ===")
-    print(f"🆕 추가:    {len(added)}")
-    print(f"🔄 수정:    {len(modified)}")
-    print(f"🗑️ 단종:    {len(removed)}")
-    print(f"✓ 동일:    {len(unchanged)}")
-    print(f"📋 총 추적: {len(tracked)}")
+def write_report(path, text):
+    with NamedTemporaryFile("w", encoding="utf-8", dir=path.parent, delete=False) as tmp:
+        name = Path(tmp.name)
+        try:
+            tmp.write(text)
+        except Exception:
+            tmp.close()
+            name.unlink(missing_ok=True)
+            raise
+    try:
+        name.replace(path)
+    finally:
+        name.unlink(missing_ok=True)
 
-    if added or modified or removed:
-        print(f"\n⚠️ 처리 필요 변경 {len(added) + len(modified) + len(removed)}건")
-        print(f"   보고서를 검토하세요 → {REPORT_PATH.name}")
-        return 1  # exit code 1 = 변경 있음
-    return 0
+
+def main(argv=None, root=ROOT):
+    parser = argparse.ArgumentParser()
+    parser.add_argument("--scan", required=True, type=Path)
+    parser.add_argument("--apply", action="store_true", help="기존 호출 호환. 배포 지문은 실제 발행 단계에서 갱신")
+    args = parser.parse_args(argv)
+    report = root / "_change_report.md"
+    try:
+        scan = read_json(args.scan)
+        inv = read_json(root / "_inventory.json")
+        published = read_json(root / "_published_sources.json")
+        rows = classify(scan, inv, published)
+    except (OSError, ValueError, KeyError, TypeError, AttributeError) as exc:
+        summary = f"조회 불완전. 작업 보류 ({exc})"
+        write_report(report, f"# 주간 설치가이드 점검\n\n{summary}\n")
+        print(summary)
+        return 2
+    lines = ["# 주간 설치가이드 점검", "", f"조회 {scan['scanned_at']}", f"추적 가이드 {len(inv['tracked'])}개", ""]
+    for key, label in LABELS.items():
+        entries = sorted(rows[key])
+        lines += [f"## {label} ({len(entries)})", ""]
+        lines += [f"- {entry}" for entry in entries] + [""]
+    write_report(report, "\n".join(lines))
+    print(" / ".join(f"{LABELS[key]} {len(rows[key])}" for key in LABELS))
+    if args.apply:
+        print("점검 보고서를 작성했습니다. 배포 기준 지문은 발행 결과를 대조한 후 별도로 갱신합니다.")
+    return 1 if any(rows[key] for key in ACTION) else 0
 
 
 if __name__ == "__main__":
+    if hasattr(sys.stdout, "reconfigure"):
+        sys.stdout.reconfigure(encoding="utf-8")
     sys.exit(main())

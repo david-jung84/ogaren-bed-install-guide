@@ -1,0 +1,22 @@
+{
+  "1WPsKz7RNVdnBebn47hvwRtXqk6bbzJka": {
+    "guide": "odd",
+    "sha256Checksum": "afeb45be4ee6b27aac2edaa24731eaf2d2953eb3f98dd8752a9e91ee50d284a4",
+    "md5Checksum": "58057ffaaaef824f0b90755d9f404e0f"
+  },
+  "12FMcZ8XPa40_BEl18DWjm8lIMi6u_vgS": {
+    "guide": "odd",
+    "sha256Checksum": "99bb713d640c3fe581dcb107e835c6a49f46f413b3d2dca49cdf415f0ddbd83b",
+    "md5Checksum": "79aa9fa34f91430470be0003375399c4"
+  },
+  "1pp-O8WuCkWRSDuYpaWFL_WXoqoHDDRXw": {
+    "guide": "mori-daybed",
+    "sha256Checksum": "6b150d1d798f44e1c23cf6bce8a7697aa8e549571fa904087cc5600ea5153753",
+    "md5Checksum": "debc7242fd24352d1db2a3c1403e7bbd"
+  },
+  "1Zg3GvbJGFFuM1HeTVwKGqF86RSwGzGJK": {
+    "guide": "mori-family",
+    "sha256Checksum": "b75fa715b26465cb33c1629643afba4ac720ad0e0ec0f29a12feb31ba8ac20a0",
+    "md5Checksum": "61d9c535d6e5cad0297b54f6822d43f5"
+  }
+}
