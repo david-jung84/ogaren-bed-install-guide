@@ -43,6 +43,11 @@
   const zoomOut = button('축소', () => zoomCenter(1 / 1.5));
   const zoomIn = button('확대', () => zoomCenter(1.5));
   const next = button('다음', () => turn(1));
+  const notes = button('단계 설명', () => {
+    readingTarget = notesTarget();
+    if (readingTarget) dialog.close();
+  });
+  notes.hidden = true;
   previous.setAttribute('aria-label', '이전 그림');
   next.setAttribute('aria-label', '다음 그림');
   dialog.append(header, stage, controls);
@@ -53,6 +58,58 @@
   let opener = null;
   let previousOverflow = '';
   let scale = 1, x = 0, y = 0;
+  let readingTarget = null;
+  // Only Lundvik currently provides edition-labelled step artwork and gallery checks.
+  const hasReadingRoute = document.querySelector('.steps[data-drawing-edition]') &&
+    document.querySelector('.ref-gallery .drawing-checks');
+  const resume = document.createElement('button');
+  resume.type = 'button';
+  resume.className = 'drawing-resume';
+  resume.textContent = '보던 도면으로';
+  resume.hidden = true;
+  const editionNote = document.createElement('small');
+  editionNote.className = 'drawing-source-edition';
+  function labelStepSource(target) {
+    const edition = target.closest('[data-drawing-edition]')?.dataset.drawingEdition;
+    if (edition) {
+      editionNote.textContent = '이 단계 설명의 기준은 ' + edition + '입니다.';
+      target.prepend(editionNote);
+    }
+  }
+  if (hasReadingRoute) document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#"]');
+    if (resume.hidden || !link || !readingTarget?.contains(link)) return;
+    const target = document.getElementById(link.hash.slice(1));
+    if (target) {
+      labelStepSource(target);
+      target.tabIndex = -1;
+      target.prepend(resume);
+    }
+  });
+  function notesTarget() {
+    if (!hasReadingRoute) return null;
+    const drawing = drawings[index];
+    return drawing.closest('.steps[data-drawing-edition] li.step') ||
+      drawing.closest('.ref-gallery')?.querySelector('.drawing-checks');
+  }
+  function openDialog() {
+    resume.hidden = true;
+    editionNote.remove();
+    readingTarget = null;
+    previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    dialog.classList.add('show');
+    dialog.showModal();
+  }
+  resume.addEventListener('click', () => {
+    // The current page can differ from the thumbnail that first opened the dialog.
+    const drawing = drawings[index];
+    opener = drawing.closest('figure') || drawing;
+    opener.scrollIntoView({block: 'center', behavior: 'instant'});
+    openDialog();
+    position();
+    notes.focus({preventScroll: true});
+  });
   const maxScale = 6;
   function position() {
     const maxX = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2);
@@ -83,7 +140,10 @@
     const heading = grid
       ? grid.closest('section')?.querySelector('h2')
       : drawing.closest('li.step')?.querySelector('h4, h3');
-    const label = heading?.textContent.trim() || drawing.alt || '도면';
+    const headingText = heading?.textContent.trim() || drawing.alt || '도면';
+    const totalSuffix = '(전체 ' + drawings.length + '쪽)';
+    const label = grid && headingText.endsWith(totalSuffix)
+      ? headingText.slice(0, -totalSuffix.length).trimEnd() : headingText;
     const edition = drawing.closest('[data-drawing-edition]')?.dataset.drawingEdition;
     const progress = grid ? (index + 1) + ' / ' + drawings.length + '쪽' : '그림 ' + (index + 1) + ' / ' + drawings.length;
     title.textContent = (edition ? edition + ' | ' : '') + label + ' (' + progress + ')';
@@ -96,6 +156,9 @@
     previous.hidden = next.hidden = drawings.length === 1;
     previous.disabled = index === 0;
     next.disabled = index === drawings.length - 1;
+    const target = notesTarget();
+    notes.hidden = !target;
+    notes.textContent = target?.matches('li.step') ? '단계 설명' : '도면 주의사항';
   }
   function turn(direction) {
     const target = index + direction;
@@ -115,10 +178,7 @@
       drawings = group ? [...group.querySelectorAll('.step-img, figure img')] : [drawing];
       index = drawings.indexOf(drawing);
       opener = trigger;
-      previousOverflow = document.body.style.overflow;
-      document.body.style.overflow = 'hidden';
-      dialog.classList.add('show');
-      dialog.showModal();
+      openDialog();
       showDrawing();
       closeButton.focus();
     }
@@ -136,6 +196,15 @@
     pointers.clear();
     lastTap = null;
     document.body.style.overflow = previousOverflow;
+    if (readingTarget) {
+      labelStepSource(readingTarget);
+      readingTarget.prepend(resume);
+      resume.hidden = false;
+      readingTarget.tabIndex = -1;
+      readingTarget.focus({preventScroll: true});
+      readingTarget.scrollIntoView({block: 'start', behavior: 'instant'});
+      return;
+    }
     image.removeAttribute('src');
     opener?.focus({preventScroll: true});
   });

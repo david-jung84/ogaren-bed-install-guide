@@ -64,6 +64,24 @@
 }
 #lightbox button:disabled { color: #b1c0b8; border-color: #50625a; background: #202d27; cursor: default; }
 #lightbox button[hidden] { display: none; }
+.drawing-resume:not([hidden]) {
+  position: fixed;
+  right: max(12px, env(safe-area-inset-right, 0px));
+  bottom: max(12px, env(safe-area-inset-bottom, 0px));
+  z-index: 55;
+  min-height: 44px;
+  padding: 7px 14px;
+  border: 2px solid #fff;
+  border-radius: 8px;
+  color: #fff;
+  background: #244c41;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.drawing-checks:focus { scroll-margin-top: 70px; }
+.drawing-resume:focus-visible { outline: 3px solid #f4af4e; }
+.drawing-source-edition { display: block; margin-bottom: 4px; font-weight: 700; }
 #lightbox button:focus-visible, .ref-grid [role=button]:focus-visible, .step-img[role=button]:focus-visible {
   outline: 3px solid #f4af4e;
   outline-offset: 1px;
