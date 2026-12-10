@@ -1,3 +1,5 @@
+@import url("viewer.css");
+
 /* ============================================================
    오가렌 침대 설치가이드 - 공통 디자인 시스템
    브랜드: 슬립퍼 / 누어 / 토들즈 (오가렌 그룹)
@@ -951,4 +953,70 @@ img { max-width: 100%; display: block; }
 .field-variants a { display: inline-flex; align-items: center; min-height: 44px; padding: 0 12px; color: #244c41; border: 1px solid #a5b6af; border-radius: 8px; text-decoration: none; }
 .field-variants [aria-current] { background: #244c41; color: white; }
 .field-target { scroll-margin-top: 6rem; }
-@media print { .field-nav, .field-results { display: none; } }
+.field-start {
+  margin: 14px 0 20px;
+  padding: 14px 18px;
+  border-inline-start: 4px solid #496354;
+  background: #fff;
+  color: #24332b;
+}
+.field-start h2 { margin: 0 0 4px; font-size: 1.15rem; }
+.field-start p, .edition-choice p { margin: 0; line-height: 1.55; }
+.field-start .field-variants { margin: 8px 0; }
+.edition-choice { margin: 10px 0; padding: 12px; background: #faf3e3; border-radius: 6px; }
+.edition-choice strong { display: block; color: #503a16; }
+.edition-choice a, .field-shortcuts a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 6px 4px;
+  margin-right: 12px;
+  color: #254f43;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-weight: 600;
+}
+.field-table { max-width: 100%; overflow-x: auto; }
+.field-glossary summary { cursor: pointer; padding: 10px 0; min-height: 44px; color: #254f43; }
+.field-glossary dl { margin: 0 0 8px; }
+.field-glossary dt { font-weight: 700; }
+.field-glossary dd { margin: 0 0 6px; }
+.drawing-checks { padding: 12px 16px; border-left: 4px solid #ab791f; background: #fff8e7; }
+.drawing-checks p { margin: 4px 0; }
+.drawing-checks a { display: inline-flex; align-items: center; min-height: 44px; margin-right: 8px; color: #254f43; text-decoration: underline; }
+.field-table-hint { color: #48554e; }
+.field-table:focus-visible, .field-nav select:focus-visible, .guide-hero a:focus-visible {
+  outline: 3px solid #286753; outline-offset: 2px;
+}
+.guide-actions { flex-wrap: wrap; }
+.guide-body section[id] { scroll-margin-top: 6rem; }
+@media (max-width: 720px), (max-height: 480px) and (orientation: landscape) {
+  :root { --ink-mute: #605e5b; }
+  body:has(.guide-hero) .topbar { position: static; }
+  footer .dx-cert-badge { position: static; margin: 4px 16px; box-shadow: none; }
+  .topbar-inner { height: 48px; }
+  .guide-hero { padding: 14px 0 16px; }
+  .guide-title { margin-bottom: 6px; }
+  .guide-sub { margin-bottom: 10px; }
+  .crumbs, .guide-series { margin-bottom: 5px; }
+  .guide-meta { gap: 4px 12px; font-size: 0.94rem; }
+  .guide-actions { margin-top: 12px; gap: 6px; }
+  .guide-actions .btn { min-height: 44px; padding: 6px 12px; font-size: 0.94rem; }
+  .field-start { margin: 10px 0; padding: 10px 12px; font-size: 1rem; }
+  .field-nav {
+    position: sticky; top: 0; z-index: 51; background: var(--bg);
+    padding: 4px 16px; border-bottom: 1px solid var(--line);
+  }
+  .field-nav select { width: 100%; min-width: 0; font-size: 1rem; }
+  .guide-body { padding: 14px 0 36px; }
+  .guide-body h2 { margin: 28px 0 12px; font-size: 1.35rem; }
+  .guide-body h3, .step h4 { line-height: 1.4; }
+  .step { padding: 14px; }
+  .step::before { width: 32px; height: 32px; margin-bottom: 6px; }
+  .field-table table { font-size: 1rem; margin: 4px 0 12px; }
+  .parts th, .parts td { padding: 8px; }
+  .parts th, .parts td.code { font-size: .9rem; }
+  .field-target, .guide-body [id] { scroll-margin-top: 64px; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+@media print { .field-nav, .field-results, .field-shortcuts, .field-table-hint { display: none; } }

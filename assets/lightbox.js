@@ -1,126 +1,212 @@
-(function () {
-  var lb = document.getElementById('lightbox');
-  if (!lb) return;
-  var stage = lb.querySelector('.lightbox-stage');
-  var img = document.getElementById('lightbox-img');
-  var hint = lb.querySelector('.lightbox-hint');
-  var closeBtn = lb.querySelector('.lightbox-close');
-
-  var MIN = 1, MAX = 6;
-  var scale = 1, tx = 0, ty = 0;
-  var pointers = new Map();
-  var pinch = null, pan = null, moved = false, lastTap = 0, hintTimer = 0;
-
-  function apply() {
-    img.style.transform = 'translate(' + tx + 'px,' + ty + 'px) scale(' + scale + ')';
-    lb.classList.toggle('zoomed', scale > 1.01);
+/* Full-screen viewer for approved drawings already shown on this guide. */
+(() => {
+  const original = document.getElementById('lightbox');
+  if (!original) return;
+  const triggers = document.querySelectorAll('.step-img, .ref-grid figure img');
+  // Older embedded browsers can open the original drawing in their own image viewer.
+  if (typeof document.createElement('dialog').showModal !== 'function') {
+    for (const drawing of triggers) {
+      const link = document.createElement('a');
+      link.href = drawing.currentSrc || drawing.src;
+      link.setAttribute('aria-label', (drawing.alt || '도면') + ' 크게 보기');
+      drawing.replaceWith(link);
+      link.append(drawing);
+    }
+    return;
   }
-  function clamp() {
-    var r = stage.getBoundingClientRect();
-    var w = img.offsetWidth * scale, h = img.offsetHeight * scale;
-    var maxX = Math.max(0, (w - r.width) / 2 + 40);
-    var maxY = Math.max(0, (h - r.height) / 2 + 40);
-    tx = Math.min(maxX, Math.max(-maxX, tx));
-    ty = Math.min(maxY, Math.max(-maxY, ty));
+
+  // The modal top layer provides keyboard focus containment and background inertness.
+  const dialog = document.createElement('dialog');
+  dialog.id = original.id;
+  dialog.className = original.className;
+  dialog.setAttribute('aria-label', '도면 보기');
+  const stage = original.querySelector('.lightbox-stage');
+  const image = original.querySelector('#lightbox-img');
+  const closeButton = original.querySelector('.lightbox-close');
+  const header = document.createElement('header');
+  const title = document.createElement('strong');
+  title.setAttribute('aria-live', 'polite');
+  closeButton.textContent = '닫기';
+  header.append(title, closeButton);
+
+  const controls = document.createElement('div');
+  controls.className = 'drawing-controls';
+  function button(text, action) {
+    const node = document.createElement('button');
+    node.type = 'button';
+    node.textContent = text;
+    node.addEventListener('click', action);
+    controls.append(node);
+    return node;
+  }
+  const previous = button('이전', () => turn(-1));
+  const zoomOut = button('축소', () => zoomCenter(1 / 1.5));
+  const zoomIn = button('확대', () => zoomCenter(1.5));
+  const next = button('다음', () => turn(1));
+  previous.setAttribute('aria-label', '이전 그림');
+  next.setAttribute('aria-label', '다음 그림');
+  dialog.append(header, stage, controls);
+  original.replaceWith(dialog);
+
+  let drawings = [];
+  let index = 0;
+  let opener = null;
+  let previousOverflow = '';
+  let scale = 1, x = 0, y = 0;
+  const maxScale = 6;
+  function position() {
+    const maxX = Math.max(0, (image.offsetWidth * scale - stage.clientWidth) / 2);
+    const maxY = Math.max(0, (image.offsetHeight * scale - stage.clientHeight) / 2);
+    x = Math.min(maxX, Math.max(-maxX, x));
+    y = Math.min(maxY, Math.max(-maxY, y));
+    image.style.transform = 'translate(' + x + 'px,' + y + 'px) scale(' + scale + ')';
+    dialog.classList.toggle('zoomed', scale > 1);
+    zoomOut.disabled = scale <= 1;
+    zoomIn.disabled = scale >= maxScale;
   }
   function zoomAt(cx, cy, factor) {
-    var r = img.getBoundingClientRect();
-    var ox = cx - (r.left + r.width / 2), oy = cy - (r.top + r.height / 2);
-    var ns = Math.min(MAX, Math.max(MIN, scale * factor));
-    var k = ns / scale;
-    tx += ox * (1 - k); ty += oy * (1 - k); scale = ns;
-    if (scale === 1) { tx = 0; ty = 0; }
-    clamp(); apply();
+    const rect = image.getBoundingClientRect();
+    const oldScale = scale;
+    scale = Math.min(maxScale, Math.max(1, scale * factor));
+    x += (cx - rect.left - rect.width / 2) * (1 - scale / oldScale);
+    y += (cy - rect.top - rect.height / 2) * (1 - scale / oldScale);
+    position();
   }
-  function reset() { scale = 1; tx = 0; ty = 0; apply(); }
-
-  function open(src, alt) {
-    img.src = src; img.alt = alt || '';
-    reset();
-    lb.classList.add('show');
-    document.body.style.overflow = 'hidden';
-    hint.classList.add('show');
-    clearTimeout(hintTimer);
-    hintTimer = setTimeout(function () { hint.classList.remove('show'); }, 2200);
-  }
-  function close() {
-    lb.classList.remove('show');
-    document.body.style.overflow = '';
-    img.removeAttribute('src');
+  function zoomCenter(factor) {
+    const rect = stage.getBoundingClientRect();
+    zoomAt(rect.left + rect.width / 2, rect.top + rect.height / 2, factor);
   }
 
-  document.querySelectorAll('.step-img, .ref-grid figure img').forEach(function (el) {
-    el.addEventListener('click', function (e) {
-      e.preventDefault();
-      open(el.currentSrc || el.src, el.alt);
-    });
-  });
-  closeBtn.addEventListener('click', function (e) { e.stopPropagation(); close(); });
+  function showDrawing() {
+    const drawing = drawings[index];
+    const grid = drawing.closest('.ref-grid');
+    const heading = grid
+      ? grid.closest('section')?.querySelector('h2')
+      : drawing.closest('li.step')?.querySelector('h4, h3');
+    const label = heading?.textContent.trim() || drawing.alt || '도면';
+    const edition = drawing.closest('[data-drawing-edition]')?.dataset.drawingEdition;
+    const progress = grid ? (index + 1) + ' / ' + drawings.length + '쪽' : '그림 ' + (index + 1) + ' / ' + drawings.length;
+    title.textContent = (edition ? edition + ' | ' : '') + label + ' (' + progress + ')';
+    image.alt = drawing.alt || label;
+    image.src = drawing.currentSrc || drawing.src;
+    scale = 1;
+    x = y = 0;
+    lastTap = null;
+    position();
+    previous.hidden = next.hidden = drawings.length === 1;
+    previous.disabled = index === 0;
+    next.disabled = index === drawings.length - 1;
+  }
+  function turn(direction) {
+    const target = index + direction;
+    if (target < 0 || target >= drawings.length) return;
+    index = target;
+    showDrawing();
+  }
 
-  function dist(a, b) { var dx = a.x - b.x, dy = a.y - b.y; return Math.hypot(dx, dy); }
-  function mid(a, b) { return { x: (a.x + b.x) / 2, y: (a.y + b.y) / 2 }; }
-
-  stage.addEventListener('pointerdown', function (e) {
-    stage.setPointerCapture(e.pointerId);
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    moved = false;
-    if (pointers.size === 2) {
-      var p = Array.from(pointers.values());
-      pinch = { d: dist(p[0], p[1]), c: mid(p[0], p[1]) };
-      pan = null;
-    } else if (pointers.size === 1) {
-      pan = { x: e.clientX, y: e.clientY, tx: tx, ty: ty };
+  for (const drawing of triggers) {
+    const trigger = drawing.closest('figure') || drawing;
+    trigger.tabIndex = 0;
+    trigger.setAttribute('role', 'button');
+    trigger.setAttribute('aria-label', (drawing.alt || '도면') + ' 크게 보기');
+    trigger.setAttribute('aria-haspopup', 'dialog');
+    function open() {
+      const group = drawing.closest('.ref-grid, li.step');
+      drawings = group ? [...group.querySelectorAll('.step-img, figure img')] : [drawing];
+      index = drawings.indexOf(drawing);
+      opener = trigger;
+      previousOverflow = document.body.style.overflow;
+      document.body.style.overflow = 'hidden';
+      dialog.classList.add('show');
+      dialog.showModal();
+      showDrawing();
+      closeButton.focus();
     }
-  });
-  stage.addEventListener('pointermove', function (e) {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
-    if (pointers.size === 2 && pinch) {
-      var p = Array.from(pointers.values());
-      var d = dist(p[0], p[1]), c = mid(p[0], p[1]);
-      if (d > 0 && pinch.d > 0) zoomAt(c.x, c.y, d / pinch.d);
-      tx += c.x - pinch.c.x; ty += c.y - pinch.c.y; clamp(); apply();
-      pinch = { d: d, c: c };
-      moved = true;
-    } else if (pointers.size === 1 && pan && scale > 1) {
-      var nx = pan.tx + (e.clientX - pan.x), ny = pan.ty + (e.clientY - pan.y);
-      if (Math.abs(e.clientX - pan.x) > 3 || Math.abs(e.clientY - pan.y) > 3) moved = true;
-      tx = nx; ty = ny; clamp(); apply();
-    }
-  });
-  function up(e) {
-    if (!pointers.has(e.pointerId)) return;
-    pointers.delete(e.pointerId);
-    if (pointers.size < 2) pinch = null;
-    if (pointers.size === 1) {
-      var p = Array.from(pointers.values())[0];
-      pan = { x: p.x, y: p.y, tx: tx, ty: ty };
-      return;
-    }
-    if (pointers.size === 0 && !moved && e.type === 'pointerup') {
-      var now = Date.now();
-      var onImg = e.target === img;
-      if (now - lastTap < 320 && onImg) {
-        lastTap = 0;
-        if (scale > 1.01) reset(); else zoomAt(e.clientX, e.clientY, 2.5);
-        return;
+    trigger.addEventListener('click', open);
+    trigger.addEventListener('keydown', event => {
+      if (event.key === 'Enter' || event.key === ' ') {
+        event.preventDefault();
+        open();
       }
-      lastTap = now;
-      if (!onImg) close();
-    }
+    });
   }
-  stage.addEventListener('pointerup', up);
-  stage.addEventListener('pointercancel', up);
-  stage.addEventListener('wheel', function (e) {
-    e.preventDefault();
-    zoomAt(e.clientX, e.clientY, e.deltaY < 0 ? 1.15 : 1 / 1.15);
-  }, { passive: false });
-
-  document.addEventListener('keydown', function (e) {
-    if (!lb.classList.contains('show')) return;
-    if (e.key === 'Escape') close();
-    else if (e.key === '+' || e.key === '=') zoomAt(innerWidth / 2, innerHeight / 2, 1.25);
-    else if (e.key === '-') zoomAt(innerWidth / 2, innerHeight / 2, 0.8);
-    else if (e.key === '0') reset();
+  closeButton.addEventListener('click', () => dialog.close());
+  dialog.addEventListener('close', () => {
+    dialog.classList.remove('show');
+    pointers.clear();
+    lastTap = null;
+    document.body.style.overflow = previousOverflow;
+    image.removeAttribute('src');
+    opener?.focus({preventScroll: true});
   });
+  dialog.addEventListener('keydown', event => {
+    switch (event.key) {
+      case 'ArrowLeft': turn(-1); break;
+      case 'ArrowRight': turn(1); break;
+      case '+': case '=': zoomCenter(1.5); break;
+      case '-': zoomCenter(1 / 1.5); break;
+      case '0': zoomCenter(1 / scale); break;
+      default: return;
+    }
+    event.preventDefault();
+  });
+
+  const pointers = new Map();
+  let lastTap = null;
+  function midpoint(a, b) { return {x: (a.x + b.x) / 2, y: (a.y + b.y) / 2}; }
+  function distance(a, b) { return Math.hypot(a.x - b.x, a.y - b.y); }
+
+  stage.addEventListener('pointerdown', event => {
+    if (event.button !== 0) return;
+    stage.setPointerCapture(event.pointerId);
+    const point = {x: event.clientX, y: event.clientY};
+    pointers.set(event.pointerId, {...point, start: point, tap: true, onImage: event.target === image});
+    if (pointers.size > 1) {
+      for (const p of pointers.values()) p.tap = false;
+      lastTap = null;
+    }
+  });
+  stage.addEventListener('pointermove', event => {
+    const p = pointers.get(event.pointerId);
+    if (!p) return;
+    const old = {x: p.x, y: p.y};
+    p.x = event.clientX;
+    p.y = event.clientY;
+    if (distance(p, p.start) > 6) p.tap = false;
+    if (pointers.size === 2) {
+      const other = [...pointers.values()].find(item => item !== p);
+      const oldSpan = distance(old, other);
+      if (oldSpan > 1) {
+        const oldCenter = midpoint(old, other);
+        const center = midpoint(p, other);
+        zoomAt(oldCenter.x, oldCenter.y, distance(p, other) / oldSpan);
+        x += center.x - oldCenter.x;
+        y += center.y - oldCenter.y;
+      }
+    } else if (pointers.size === 1 && scale > 1) {
+      x += p.x - old.x;
+      y += p.y - old.y;
+    }
+    position();
+  });
+  stage.addEventListener('pointerup', event => {
+    const p = pointers.get(event.pointerId);
+    pointers.delete(event.pointerId);
+    if (!p?.tap || pointers.size) return;
+    if (!p.onImage) { dialog.close(); return; }
+    const now = Date.now();
+    if (lastTap && now - lastTap.time < 350 && distance(p, lastTap) < 32) {
+      zoomAt(p.x, p.y, scale > 1 ? 1 / scale : 2.5);
+      lastTap = null;
+    } else {
+      lastTap = {x: p.x, y: p.y, time: now};
+    }
+  });
+  stage.addEventListener('lostpointercapture', event => pointers.delete(event.pointerId));
+  stage.addEventListener('pointercancel', event => pointers.delete(event.pointerId));
+  stage.addEventListener('wheel', event => {
+    event.preventDefault();
+    zoomAt(event.clientX, event.clientY, event.deltaY < 0 ? 1.15 : 1 / 1.15);
+  }, {passive: false});
+  window.addEventListener('resize', () => { if (dialog.open) position(); });
 })();

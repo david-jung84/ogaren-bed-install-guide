@@ -1,0 +1,98 @@
+.catalog-search-label {
+  display: block;
+  max-width: 480px;
+  margin: 0 auto 6px;
+  text-align: left;
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+.hero-search input:focus-visible,
+.card:focus-visible {
+  outline: 3px solid #665037;
+  outline-offset: 2px;
+}
+
+@media screen and (max-width: 720px) {
+  .hero.wrap {
+    padding: 24px 16px 20px;
+    text-align: left;
+  }
+
+  .hero h1 {
+    font-size: clamp(1.5rem, 6vw, 2rem);
+    line-height: 1.25;
+    margin: 0 0 8px;
+    word-break: keep-all;
+  }
+
+  .hero h1 .accent { color: var(--ink); }
+
+  .hero p {
+    margin: 0 0 15px;
+    font-size: 1rem;
+    line-height: 1.5;
+  }
+
+  .catalog-search-label, .hero-search { max-width: none; }
+  .hero-search input {
+    min-height: 48px;
+    padding-block: 10px;
+    border-color: #9a8d7d;
+    border-radius: var(--r-md);
+    font-size: 1rem;
+  }
+
+  .hero .field-results { margin: 8px 0 0; }
+  .section.wrap { padding: 18px 16px 12px; }
+  .section-new { margin-top: 0; }
+  .section-head {
+    flex-wrap: wrap;
+    gap: 2px 12px;
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+
+  .section-sub, .card-series, .card-foot { color: #63594e; }
+  .section-title { font-size: 1.25rem; }
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 8px;
+  }
+
+  .card {
+    display: grid;
+    grid-template-columns: clamp(72px, 21vw, 104px) minmax(0, 1fr);
+    gap: 12px;
+    align-items: start;
+    padding: 12px;
+    border-radius: var(--r-md);
+  }
+
+  .card-thumb {
+    width: 100%;
+    aspect-ratio: 1;
+    border-radius: var(--r-sm);
+  }
+
+  .card-thumb img { object-fit: contain; }
+  .card-tag { inset: auto auto 3px 3px; padding: 0 5px; }
+  .card-body { padding: 0; min-width: 0; }
+  .card-title {
+    margin: 0 0 3px;
+    font-size: 1.125rem;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+
+  .card-series { margin: 0 0 2px; font-size: .75rem; }
+  .card-meta {
+    margin: 0;
+    color: var(--ink-soft);
+    font-size: 1rem;
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+  }
+
+  .card-foot { margin-top: 8px; padding-top: 5px; font-size: .875rem; }
+}

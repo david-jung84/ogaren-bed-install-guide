@@ -25,6 +25,7 @@
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/catalog-mobile.css">
 </head>
 <body>
 <style id="dx-cert-style">
@@ -66,9 +67,10 @@
   <h1>
     <span class="accent">침대 프레임 / 매트리스</span> 설치 가이드
   </h1>
-  <p>슬립퍼 · 누어 · 토들즈 — 침대· 매트리스의 부품 리스트, 단계별 조립, 주의사항을 기재했습니다.</p>
+  <p id="search-help">주문서의 제품명을 검색한 뒤, 크기와 옵션이 맞는 가이드를 여세요.</p>
+  <label class="catalog-search-label" for="search">제품명 또는 옵션 검색</label>
   <div class="hero-search">
-    <input id="search" type="search" placeholder="제품명 검색 (예: 룬드빅, 모리, 허쉬)…" autocomplete="off">
+    <input id="search" type="search" placeholder="예: 룬드빅 로우" aria-describedby="search-help" autocomplete="off">
   </div>
 </section>
 
@@ -76,7 +78,6 @@
 <section id="new" class="section section-new wrap">
   <div class="section-head">
     <h2 class="section-title">신규 제품 <span class="badge">3</span></h2>
-    <span class="section-sub">최근 출시 · 설치 전 가이드를 꼭 확인하세요</span>
   </div>
 
   <div class="grid">
@@ -373,7 +374,7 @@
 <!-- ============== 토들즈 ============== -->
 <section id="toddlers" class="section wrap">
   <div class="section-head">
-    <h2 class="section-title">토들즈 <span class="badge">8</span></h2>
+    <h2 class="section-title">토들즈 <span class="badge">6</span></h2>
     <span class="section-sub">유아동 침대 · 책장 · 교구장</span>
   </div>
 
