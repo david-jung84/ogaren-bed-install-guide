@@ -4,6 +4,35 @@
 <title>슬립퍼 오드 — 설치 가이드</title>
 <link rel="stylesheet" as="style" crossorigin href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../assets/style.css">
+<style>
+.odd-links { display:grid; gap:8px; margin:14px 0; }
+.odd-links a { display:flex; align-items:center; gap:10px; padding:12px 14px; min-height:50px;
+  font-size:1rem; font-weight:700; line-height:1.35; color:white; background:#214c40;
+  border-radius:10px; text-decoration:none; word-break:keep-all; }
+.odd-links a::before { content:""; border:7px solid transparent; border-left:11px solid #f1cf90; border-right:0; }
+.odd-links small { margin-left:auto; font-size:.92rem; font-weight:500; color:#fff; }
+.odd-links a:focus-visible, .odd-film a:focus-visible { outline:3px solid #bc7625; outline-offset:3px; }
+#lighting, .odd-film, #doc-1, #doc-2 { scroll-margin-top:84px; }
+.odd-film { margin:24px 0 38px; }
+.odd-film h2 { padding:0; margin:0 0 6px; border:0; line-height:1.3; word-break:keep-all; }
+.odd-film p { font-size:1rem; line-height:1.55; margin:6px 0 12px; word-break:keep-all; }
+.odd-film video { display:block; width:100%; height:auto; aspect-ratio:16/9; background:#121916; border-radius:10px; }
+.odd-film .odd-tools { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:4px 12px; }
+.odd-film a { display:inline-flex; align-items:center; min-height:46px; color:#214c40; font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+.odd-film .odd-version { font-size:.9rem; font-weight:650; color:#4b635c; margin-bottom:6px; }
+@media (max-width:720px) { .guide-body:has(.odd-film) { padding-top:12px; } }
+@media print { .odd-links, .odd-film { display:none; } }
+.odd-film .voltage { padding:10px 12px; border-left:4px solid #a43b1b; color:#69250f; background:#fff1e7; }
+.odd-film .voltage strong { display:block; color:inherit; }
+.odd-film .map { display:flex; flex-wrap:wrap; gap:4px 12px; margin:0 0 8px; align-items:center; }
+.odd-film .map a { min-height:44px; }
+.odd-film .map span { font-size:1rem; }
+.odd-links small { text-align:right; white-space:nowrap; font-variant-numeric:tabular-nums; }
+.odd-links a { justify-content:flex-start; }
+.odd-links span { flex:1; }
+.odd-links small b { display:block; color:#d5e9e0; font-size:.82rem; font-weight:400; }
+#doc-1 figure[id] { scroll-margin-top:90px; }
+</style>
 </head><body>
 <style id="dx-cert-style">
 .dx-cert-badge {
@@ -28,14 +57,67 @@
 <div class="crumbs"><a href="../index.html">설치가이드</a><span class="sep">›</span><a href="../index.html#sleeper">슬립퍼</a><span class="sep">›</span>오드</div>
 <span class="guide-series">SLEEPER · ODD</span>
 <h1 class="guide-title">오드</h1>
+<nav class="odd-links" id="lighting" aria-label="오드 조명 조립 영상">
+  <a href="#bar"><span>매립바 조립</span><small>1:57<b>46.5 MB</b></small></a>
+  <a href="#pin"><span>사이드 패널 핀조명 조립</span><small>1:37<b>40.9 MB</b></small></a>
+</nav>
 <div class="edition-choice">
   <strong>오드는 조립도 판본 확인이 필요합니다.</strong>
   <p>이 화면의 조립도는 19쪽입니다. Drive 조립도가 24쪽이면 적용 옵션과 부품도 호환 여부를 담당자에게 확인한 뒤 작업하세요.</p>
   <a href="#doc-1">공개 조립도 19쪽</a>
   <a href="#doc-2">공개 부품도 29쪽</a>
 </div>
-<p class="guide-sub">제품기획팀 확인 2026-12-01. 설치할 제품과 옵션을 도면에서 확인하세요. 그림을 누르면 확대됩니다.</p></div></section>
+<p class="guide-sub">도면 확인일 2026-12-01. 설치할 제품과 옵션을 도면에서 확인하세요. 그림을 누르면 확대됩니다.</p></div></section>
 <main class="guide-body"><div class="wrap-narrow"><nav aria-label="도면 목록"><a href="#doc-1">조립도</a> / <a href="#doc-2">부품도</a></nav>
+<section class="odd-film" id="bar" aria-labelledby="bar-title">
+  <h2 id="bar-title">매립바 조립</h2>
+  <p class="odd-version">2026.12.22 수정본 v8 / 1분 57초</p>
+  <p class="voltage" id="bar-warning"><strong>연결 전 어댑터 라벨을 확인하세요.</strong>영상은 USB 충전용을 24V로 안내하지만 조립도 2~3쪽에는 12V만 표기돼 있습니다. 용도나 전압이 불분명하면 연결하지 말고 담당자에게 확인하세요.</p>
+  <div class="map"><span>영상의 STEP 4~6은 아래 조립도의 11쪽에 해당합니다.</span><a href="#assembly-11">전선 연결 11쪽 (STEP 2)</a></div>
+  <video aria-describedby="bar-warning" controls playsinline preload="none" width="1920" height="1080" poster="../assets/video/odd/bar-v8.jpg"
+    aria-label="오드 매립바 조립 영상" src="../assets/video/odd/bar-v8.mp4"></video>
+  <div class="odd-tools">
+    <a href="../assets/video/odd/bar-v8.mp4" target="_blank" rel="noopener" aria-label="매립바 조립 영상만 새 창에서 열기">영상만 열기</a>
+    <a href="#lighting">영상 목록으로</a>
+  </div>
+</section>
+<section class="odd-film" id="pin" aria-labelledby="pin-title">
+  <h2 id="pin-title">사이드 패널 핀조명 조립</h2>
+  <p class="odd-version">2026.12.22 수정본 v8 / 1분 37초</p>
+  <p class="voltage" id="pin-warning"><strong>연결 전 어댑터 라벨을 확인하세요.</strong>영상은 USB 충전용을 24V로 안내하지만 조립도 2~3쪽에는 12V만 표기돼 있습니다. 용도나 전압이 불분명하면 연결하지 말고 담당자에게 확인하세요.</p>
+  <div class="map"><span>영상의 STEP 4~6은 아래 조립도의 11쪽에 해당합니다.</span><a href="#assembly-8">핀조명 8쪽 (STEP 1)</a><a href="#assembly-11">전선 연결 11쪽 (STEP 2)</a></div>
+  <video aria-describedby="pin-warning" controls playsinline preload="none" width="1920" height="1080" poster="../assets/video/odd/pin-v8.jpg"
+    aria-label="오드 사이드 패널 핀조명 조립 영상" src="../assets/video/odd/pin-v8.mp4"></video>
+  <div class="odd-tools">
+    <a href="../assets/video/odd/pin-v8.mp4" target="_blank" rel="noopener" aria-label="사이드 패널 핀조명 조립 영상만 새 창에서 열기">영상만 열기</a>
+    <a href="#lighting">영상 목록으로</a>
+  </div>
+</section>
+<script>
+for (const link of document.querySelectorAll('.odd-film .map a')) {
+  link.addEventListener('click', event => {
+    const sheet = document.querySelector(link.hash);
+    if (sheet?.getAttribute('aria-haspopup') !== 'dialog') return;
+    event.preventDefault();
+    link.closest('.odd-film').querySelector('video').pause();
+    sheet.querySelector('img').loading = 'eager';
+    sheet.click();
+    document.querySelector('dialog[open]')?.addEventListener('close', () => {
+      requestAnimationFrame(() => {
+        link.focus({preventScroll:true});
+        link.closest('.odd-film').scrollIntoView({block:'start',behavior:'instant'});
+      });
+    }, {once:true});
+  });
+}
+for (const film of document.querySelectorAll('.odd-film video')) {
+  film.addEventListener('play', () => {
+    for (const other of document.querySelectorAll('.odd-film video')) {
+      if (other !== film && !other.paused) other.pause();
+    }
+  });
+}
+</script>
 <section id="doc-1"><h2>조립도</h2><p>오드_조립도_261029.pdf / 19쪽</p><p><a href="https://drive.google.com/file/d/1WPsKz7RNVdnBebn47hvwRtXqk6bbzJka/view">Drive 조립도 열기 (적용 판본 확인 필요)</a></p><div class="ref-grid">
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/01.jpg" alt="조립도 1쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 1쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/02.jpg" alt="조립도 2쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 2쪽</figcaption></figure>
@@ -44,10 +126,10 @@
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/05.jpg" alt="조립도 5쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 5쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/06.jpg" alt="조립도 6쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 6쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/07.jpg" alt="조립도 7쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 7쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/08.jpg" alt="조립도 8쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 8쪽</figcaption></figure>
+<figure id="assembly-8" data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/08.jpg" alt="조립도 8쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 8쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/09.jpg" alt="조립도 9쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 9쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/10.jpg" alt="조립도 10쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 10쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/11.jpg" alt="조립도 11쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 11쪽</figcaption></figure>
+<figure id="assembly-11" data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/11.jpg" alt="조립도 11쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 11쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/12.jpg" alt="조립도 12쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 12쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/13.jpg" alt="조립도 13쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 13쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/14.jpg" alt="조립도 14쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 14쪽</figcaption></figure>
