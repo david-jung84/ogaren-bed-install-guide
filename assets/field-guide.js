@@ -77,7 +77,13 @@
   const drawingChecks = body.querySelector('.drawing-checks');
   if (drawingChecks) {
     for (const gallery of body.querySelectorAll('.ref-gallery')) {
-      if (!gallery.contains(drawingChecks)) gallery.querySelector('h2')?.after(drawingChecks.cloneNode(true));
+      if (!gallery.contains(drawingChecks)) {
+        const check = drawingChecks.cloneNode(true);
+        if (gallery.closest('#archive')) {
+          check.querySelector('strong').textContent = '이전 판본 / 신규 레일 체결 보류';
+        }
+        gallery.querySelector('h2')?.after(check);
+      }
     }
   }
 
@@ -109,7 +115,7 @@
     if (!title?.trim()) continue;
     element.id ||= 'field-section-' + select.options.length;
     element.classList.add('field-target');
-    const prefix = !isStep ? '' : slug === 'lundvik' ? '　구판 그림 / ' : '　↳ ';
+    const prefix = element.closest('#archive') ? '이전 자료 / ' : isStep ? '　↳ ' : '';
     option(prefix + title.trim(), element.id);
   }
   const quick = document.createElement('div');
@@ -128,12 +134,14 @@
     const title = warning.querySelector('.callout-title')?.textContent.trim();
     if (title) addShortcut(warning, title);
   }
-  const parts = headings.find(h => /부품|박스 구성|설치 전 확인/.test(h.textContent));
+  const parts = headings.find(h => !h.closest('#archive') && /부품|박스 구성|설치 전 확인/.test(h.textContent));
   if (!edition || parts?.textContent.trim() !== '부품도') addShortcut(parts, parts?.textContent.trim());
   if (quick.childElementCount) prep.append(quick);
   select.addEventListener('change', () => {
     const target = document.getElementById(select.value);
     if (target) {
+      const parent = target.closest('details');
+      if (parent) parent.open = true;
       target.setAttribute('tabindex', '-1');
       target.focus({preventScroll:true});
       target.scrollIntoView({block:'start'});
@@ -210,4 +218,14 @@
     }
   }
   body.before(nav);
+  function revealArchive() {
+    const target = document.getElementById(location.hash.slice(1));
+    const archive = target?.closest('details#archive');
+    if (archive) {
+      archive.open = true;
+      target.scrollIntoView({block:'start'});
+    }
+  }
+  revealArchive();
+  window.addEventListener('hashchange', revealArchive);
 })();

@@ -7,8 +7,9 @@
 <link rel="stylesheet" as="style" crossorigin
   href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css">
 <link rel="stylesheet" href="../assets/style.css">
+<link rel="stylesheet" href="../assets/lundvik-261218.css">
 </head>
-<body>
+<body class="lundvik">
 <style id="dx-cert-style">
 .dx-cert-badge {
   position: fixed; top: 12px; right: 12px; z-index: 99999;
@@ -23,7 +24,7 @@
 </style>
 <span class="dx-cert-badge">
   <span class="dx-dot"></span> DX 인증
-  <span class="dx-meta">v1.3 · 2026-05-21</span>
+
 </span>
 
 <header class="topbar">
@@ -52,55 +53,97 @@
     </div>
     <span class="guide-series">nooer · LUNDVIK</span>
     <h1 class="guide-title">룬드빅</h1>
-    <div class="edition-choice">
-      <strong>서랍 레일을 먼저 확인하세요.</strong>
-      <p>신규 언더레일 제품은 아래 개정 도면에서 서랍 조립 순서를 확인하세요. 본문의 단계별 그림은 2025년 3월 구판입니다.</p>
-      <a href="#rev-261208">신규 언더레일 도면 28쪽 열기</a>
+    <div class="edition-choice" id="rail-start">
+      <span class="rail-date">2026.12.18 개정판</span>
+      <strong>먼저 상품 코드를 확인하세요</strong>
+      <div class="rail-codes"><b>PRM141</b><b>PRM143</b><b>PRM145</b></div>
+      <div class="rail-stop" role="note">
+        <strong>V2 레일 피스 체결 보류</strong>
+        <p>위 세 상품은 37쪽의 피스 수량과 그림이 다릅니다. 물류 담당자에게 수량과 위치를 확인하기 전에는 레일을 고정하지 마세요.</p>
+      </div>
+      <div class="rail-jump">
+        <a href="#sheet35" data-sheet="35">35쪽 변경 공지</a>
+        <a href="#sheet37" data-sheet="37">37쪽 V2 대조용</a>
+      </div>
+      <p>코드나 캐처 모양이 다르면 적용 판본을 먼저 확인하세요. 로우와 슬라이딩은 별도 가이드를 사용하세요.</p>
     </div>
-    <p class="guide-sub">
-      수납 파데 + 서랍 파데 + 헤드보드 + 패널 + 조명까지 결합되는 누어 시그니처 모델.
-      옵션이 많은 만큼 <strong>박스별로 분류한 후</strong> 시작해 주세요.
-    </p>
-    <div class="guide-meta">
-      <span class="guide-meta-item">📋 <b>8 단계</b></span>
-      <span class="guide-meta-item">⏱ 소요 <b>36~54분</b></span>
-      <span class="guide-meta-item">👥 인원 <b>2인 필수</b></span>
-      <span class="guide-meta-item">🔧 공구 <b>수동 드라이버</b></span>
-    </div>
+    <p class="guide-sub">조립은 두 사람이 함께 진행하세요. 미니픽스와 연결볼트는 수동 드라이버를 사용하세요.</p>
     <div class="guide-actions">
-      <a class="btn btn-primary"
-         href="https://drive.google.com/file/d/1BxkD7HwKvS4VKTfBGzRGXlIdyaHUz9Ox/view"
-         target="_blank">📄 원본 PDF (2026-12 개정 · 신규 언더레일)</a>
-      <a class="btn btn-ghost"
-         href="https://drive.google.com/file/d/1TDvsEoX4FP2gFORrXF_StyrczXr5Nraw/view"
-         target="_blank">구판 PDF (2025-03)</a>
-      <a class="btn btn-ghost"
-         href="https://drive.google.com/file/d/1Rsfy0SBFDdBOUAUfrBRkSuJS2gUpopIL/view"
-         target="_blank">⚡ 헤드 조명 결선</a>
+      <a class="btn btn-primary" href="#rev-261218">개정 도면 29장 보기</a>
+      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1LatJeFhzx_i3sRaSVW6siWhI59fUdY9R/view" target="_blank" rel="noopener">12월 18일 원본 PDF (V2 체결 보류)</a>
+      <a class="btn btn-ghost" href="https://drive.google.com/file/d/1Rsfy0SBFDdBOUAUfrBRkSuJS2gUpopIL/view" target="_blank" rel="noopener">헤드 조명 결선</a>
     </div>
   </div>
 </section>
-
 <main class="guide-body">
   <div class="wrap-narrow">
-
-    <div class="callout danger">
-      <div class="callout-title">⛔ 임팩트 드라이버 사용 금지</div>
-      <p style="margin:0;">미니픽스·라픽스·연결볼트 체결 시 <strong>임팩트 드라이버 사용 시 부품 파손이 다수 발생</strong>합니다.
-      반드시 <strong>수동 드라이버</strong>로 조립해 주세요.</p>
-    </div>
-
-    <div class="callout">
-      <div class="callout-title">🆕 2026-12 개정 조립도 (신규 언더레일 적용)</div>
-      <p style="margin:0;">서랍 언더레일이 신규 사양으로 변경되었습니다. 언더레일·서랍 관련 체결은
-      <strong><a href="#rev-261208">아래 2026-12 개정 도면(28쪽)</a></strong>을 기준으로 작업해 주세요.
-      이 아래 단계 설명 이미지는 2025-03 구판 기준입니다.</p>
-    </div>
-
+    <section id="rev-261218" class="ref-gallery">
+      <h2>룬드빅 개정 도면</h2>
+      <aside class="drawing-checks" aria-label="개정 도면 작업 전 확인">
+        <strong>V2 레일 피스 체결 보류</strong>
+        <p>35쪽에서 상품 코드와 캐처를 확인하세요. 36쪽은 V1, 37쪽은 V2입니다. PRM141, PRM143, PRM145의 피스 수량과 위치는 확인 중입니다. 구판으로 대체하지 마세요.</p>
+        <p>미니픽스와 연결볼트는 수동 드라이버로 조립하세요.</p>
+        <a href="#rail-start">상품 코드로 돌아가기</a>
+      </aside>
+      <p>그림을 누르면 확대됩니다. 큰 숫자는 종이에 인쇄된 쪽수입니다.</p>
+      <nav class="rail-jump" aria-label="작업별 도면">
+        <a href="#sheet21" data-sheet="21">서랍 부품표</a>
+        <a href="#sheet34" data-sheet="34">측판 방향</a>
+        <a href="#sheet39" data-sheet="39">SS 속서랍</a>
+        <a href="#sheet42" data-sheet="42">Q/K 속서랍</a>
+        <a href="#sheet43" data-sheet="43">Q/K 서랍 분리</a>
+        <a href="#sheet45" data-sheet="45">조명 연결</a>
+      </nav>
+      <div class="ref-grid">
+        <figure data-zoom id="sheet19"><img loading="lazy" src="../assets/img/lundvik-261218/p19.jpg" alt="인쇄 19쪽 부품도 표지"><figcaption><b>19쪽 부품도 표지</b><small>PDF 1 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet20"><img loading="lazy" src="../assets/img/lundvik-261218/p20.jpg" alt="인쇄 20쪽 헤드 부품"><figcaption><b>20쪽 헤드 부품</b><small>PDF 2 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet21"><img loading="lazy" src="../assets/img/lundvik-261218/p21.jpg" alt="인쇄 21쪽 서랍 부품"><figcaption><b>21쪽 서랍 부품</b><small>PDF 3 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet22"><img loading="lazy" src="../assets/img/lundvik-261218/p22.jpg" alt="인쇄 22쪽 패널 부품"><figcaption><b>22쪽 패널 부품</b><small>PDF 4 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet23"><img loading="lazy" src="../assets/img/lundvik-261218/p23.jpg" alt="인쇄 23쪽 수납형 헤드"><figcaption><b>23쪽 수납형 헤드</b><small>PDF 5 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet24"><img loading="lazy" src="../assets/img/lundvik-261218/p24.jpg" alt="인쇄 24쪽 무헤드 후드"><figcaption><b>24쪽 무헤드 후드</b><small>PDF 6 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet25"><img loading="lazy" src="../assets/img/lundvik-261218/p25.jpg" alt="인쇄 25쪽 수납 파데"><figcaption><b>25쪽 수납 파데</b><small>PDF 7 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet26"><img loading="lazy" src="../assets/img/lundvik-261218/p26.jpg" alt="인쇄 26쪽 서랍 파데 ①"><figcaption><b>26쪽 서랍 파데 ①</b><small>PDF 8 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet27"><img loading="lazy" src="../assets/img/lundvik-261218/p27.jpg" alt="인쇄 27쪽 서랍 파데 ②"><figcaption><b>27쪽 서랍 파데 ②</b><small>PDF 9 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet28"><img loading="lazy" src="../assets/img/lundvik-261218/p28.jpg" alt="인쇄 28쪽 서랍 구성"><figcaption><b>28쪽 서랍 구성</b><small>PDF 10 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet29"><img loading="lazy" src="../assets/img/lundvik-261218/p29.jpg" alt="인쇄 29쪽 Q 확장 파데"><figcaption><b>29쪽 Q 확장 파데</b><small>PDF 11 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet30"><img loading="lazy" src="../assets/img/lundvik-261218/p30.jpg" alt="인쇄 30쪽 패널과 조명"><figcaption><b>30쪽 패널과 조명</b><small>PDF 12 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet31"><img loading="lazy" src="../assets/img/lundvik-261218/p31.jpg" alt="인쇄 31쪽 조립도 표지"><figcaption><b>31쪽 조립도 표지</b><small>PDF 13 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet32"><img loading="lazy" src="../assets/img/lundvik-261218/p32.jpg" alt="인쇄 32쪽 수납 파데 조립"><figcaption><b>32쪽 수납 파데 조립</b><small>PDF 14 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet33"><img loading="lazy" src="../assets/img/lundvik-261218/p33.jpg" alt="인쇄 33쪽 보강목"><figcaption><b>33쪽 보강목</b><small>PDF 15 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet34"><img loading="lazy" src="../assets/img/lundvik-261218/p34.jpg" alt="인쇄 34쪽 서랍 측판"><figcaption><b>34쪽 서랍 측판</b><small>PDF 16 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet35"><img loading="lazy" src="../assets/img/lundvik-261218/p35.jpg" alt="인쇄 35쪽 레일 변경 공지"><figcaption><b>35쪽 레일 변경 공지</b><small>PDF 17 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet36"><img loading="lazy" src="../assets/img/lundvik-261218/p36.jpg" alt="인쇄 36쪽 V1 레일"><figcaption><b>36쪽 V1 레일</b><small>PDF 18 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet37"><img loading="lazy" src="../assets/img/lundvik-261218/p37.jpg" alt="인쇄 37쪽 V2 체결 보류"><figcaption><b>37쪽 V2 체결 보류</b><small>PDF 19 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet38"><img loading="lazy" src="../assets/img/lundvik-261218/p38.jpg" alt="인쇄 38쪽 SS 프레임"><figcaption><b>38쪽 SS 프레임</b><small>PDF 20 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet39"><img loading="lazy" src="../assets/img/lundvik-261218/p39.jpg" alt="인쇄 39쪽 SS 속서랍"><figcaption><b>39쪽 SS 속서랍</b><small>PDF 21 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet40"><img loading="lazy" src="../assets/img/lundvik-261218/p40.jpg" alt="인쇄 40쪽 SS 서랍 분리"><figcaption><b>40쪽 SS 서랍 분리</b><small>PDF 22 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet41"><img loading="lazy" src="../assets/img/lundvik-261218/p41.jpg" alt="인쇄 41쪽 Q/K 프레임"><figcaption><b>41쪽 Q/K 프레임</b><small>PDF 23 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet42"><img loading="lazy" src="../assets/img/lundvik-261218/p42.jpg" alt="인쇄 42쪽 Q/K 속서랍"><figcaption><b>42쪽 Q/K 속서랍</b><small>PDF 24 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet43"><img loading="lazy" src="../assets/img/lundvik-261218/p43.jpg" alt="인쇄 43쪽 Q/K 서랍 분리"><figcaption><b>43쪽 Q/K 서랍 분리</b><small>PDF 25 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet44"><img loading="lazy" src="../assets/img/lundvik-261218/p44.jpg" alt="인쇄 44쪽 Q/K 확장 파데"><figcaption><b>44쪽 Q/K 확장 파데</b><small>PDF 26 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet45"><img loading="lazy" src="../assets/img/lundvik-261218/p45.jpg" alt="인쇄 45쪽 조명 연결"><figcaption><b>45쪽 조명 연결</b><small>PDF 27 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet46"><img loading="lazy" src="../assets/img/lundvik-261218/p46.jpg" alt="인쇄 46쪽 패널 조립"><figcaption><b>46쪽 패널 조립</b><small>PDF 28 / 29</small></figcaption></figure>
+        <figure data-zoom id="sheet47"><img loading="lazy" src="../assets/img/lundvik-261218/p47.jpg" alt="인쇄 47쪽 패널 연결"><figcaption><b>47쪽 패널 연결</b><small>PDF 29 / 29</small></figcaption></figure>
+      </div>
+    </section>
+    <details id="archive" class="rail-archive">
+      <summary>이전 도면과 구판 단계 설명 보기</summary>
+      <p class="rail-stop">이전 자료입니다. 신규 레일은 이 자료로 체결하지 마세요. <a href="#rail-start">개정판 확인</a></p>
+      <aside class="archive-checks">
+        <strong>도면을 열기 전에 확인하세요</strong>
+        <p>미니픽스와 연결볼트는 수동 드라이버로 조립하세요. 신규 레일은 피스 수량과 위치가 확정될 때까지 체결을 보류하세요.</p>
+        <p>구판 설명 참조
+          <a href="#check-side-direction">측판 방향</a>
+          <a href="#check-head-direction">헤드 연결 구멍 방향</a>
+          <a href="#check-frame-holes">프레임 안팎 연결 구멍</a>
+          <a href="#check-light-parts">조명 옵션의 동봉 부품</a>
+        </p>
+        <small>위 단계의 그림은 2025년 3월 구판입니다.</small>
+      </aside>
     <nav class="toc">
       <div class="toc-title">목차</div>
       <ol>
-        <li><a href="#rev-261208">2026-12 개정 도면 (신규 언더레일)</a></li>
+
         <li><a href="#boxes">박스 구성 (6개)</a></li>
         <li><a href="#step1">수납 파데 — 마이다·측판</a></li>
         <li><a href="#step2">수납 파데 — 보강목</a></li>
@@ -183,7 +226,8 @@
       </li>
 
       <li class="step" id="step4">
-        <h4>서랍 파데 ② 언더레일 + 천판</h4>
+        <h4>구판 전용 / 서랍 파데 ② 언더레일 + 천판</h4>
+        <p class="rail-stop">신규 레일에 이 조립법을 적용하지 마세요. <a href="#rail-start">상품 코드 확인</a></p>
         <p>언더레일을 측판 유도보링에 맞추어 <strong>전용 피스 3개씩</strong> 설치합니다. 천판을 미니픽스로 결합.</p>
         <div class="step-img-pair"><img class="step-img" src="../assets/img/steps/lundvik/page-17-L.jpg" alt="단계 4 도면 ①" loading="lazy"><img class="step-img" src="../assets/img/steps/lundvik/page-17-R.jpg" alt="단계 4 도면 ②" loading="lazy"></div>
         <div class="callout info">
@@ -277,54 +321,44 @@
       </ul>
     </div>
     <section class="ref-gallery" id="rev-261208">
-      <h2>🆕 2026-12 개정 조립도 — 신규 언더레일 적용 (전체 28쪽)</h2>
-      <aside class="drawing-checks" aria-label="룬드빅 작업 전 주의사항">
-        <strong>도면을 열기 전에 확인하세요</strong>
-        <p>미니픽스와 연결볼트는 수동 드라이버로 조립하세요. 서랍 레일의 체결 위치와 부품은 받은 제품의 판본에서 확인하세요.</p>
-        <p>단계별 주의 위치
-          <a href="#check-side-direction">측판 방향</a>
-          <a href="#check-head-direction">헤드 연결 구멍 방향</a>
-          <a href="#check-frame-holes">프레임 안팎 연결 구멍</a>
-          <a href="#check-light-parts">조명 옵션의 동봉 부품</a>
-        </p>
-        <small>위 단계의 그림은 2025년 3월 구판입니다.</small>
-      </aside>
-      <p class="ref-gallery-note">2026-12-08 판. 서랍 언더레일 신규 사양 기준의 부품도와 조립도입니다. 페이지를 클릭하면 확대됩니다.</p>
+      <h2>이전 도면 (2026.12.08)</h2>
+
+      <p class="ref-gallery-note">비교용 이전 도면입니다. 신규 레일 체결에 사용하지 마세요.</p>
       <div class="ref-grid">
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-01.jpg" alt="개정 도면 page 1" loading="lazy"><figcaption>page 01</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-02.jpg" alt="개정 도면 page 2" loading="lazy"><figcaption>page 02</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-03.jpg" alt="개정 도면 page 3" loading="lazy"><figcaption>page 03</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-04.jpg" alt="개정 도면 page 4" loading="lazy"><figcaption>page 04</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-05.jpg" alt="개정 도면 page 5" loading="lazy"><figcaption>page 05</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-06.jpg" alt="개정 도면 page 6" loading="lazy"><figcaption>page 06</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-07.jpg" alt="개정 도면 page 7" loading="lazy"><figcaption>page 07</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-08.jpg" alt="개정 도면 page 8" loading="lazy"><figcaption>page 08</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-09.jpg" alt="개정 도면 page 9" loading="lazy"><figcaption>page 09</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-10.jpg" alt="개정 도면 page 10" loading="lazy"><figcaption>page 10</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-11.jpg" alt="개정 도면 page 11" loading="lazy"><figcaption>page 11</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-12.jpg" alt="개정 도면 page 12" loading="lazy"><figcaption>page 12</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-13.jpg" alt="개정 도면 page 13" loading="lazy"><figcaption>page 13</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-14.jpg" alt="개정 도면 page 14" loading="lazy"><figcaption>page 14</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-15.jpg" alt="개정 도면 page 15" loading="lazy"><figcaption>page 15</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-16.jpg" alt="개정 도면 page 16" loading="lazy"><figcaption>page 16</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-17.jpg" alt="개정 도면 page 17" loading="lazy"><figcaption>page 17</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-18.jpg" alt="개정 도면 page 18" loading="lazy"><figcaption>page 18</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-19.jpg" alt="개정 도면 page 19" loading="lazy"><figcaption>page 19</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-20.jpg" alt="개정 도면 page 20" loading="lazy"><figcaption>page 20</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-21.jpg" alt="개정 도면 page 21" loading="lazy"><figcaption>page 21</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-22.jpg" alt="개정 도면 page 22" loading="lazy"><figcaption>page 22</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-23.jpg" alt="개정 도면 page 23" loading="lazy"><figcaption>page 23</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-24.jpg" alt="개정 도면 page 24" loading="lazy"><figcaption>page 24</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-25.jpg" alt="개정 도면 page 25" loading="lazy"><figcaption>page 25</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-26.jpg" alt="개정 도면 page 26" loading="lazy"><figcaption>page 26</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-27.jpg" alt="개정 도면 page 27" loading="lazy"><figcaption>page 27</figcaption></figure>
-      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-28.jpg" alt="개정 도면 page 28" loading="lazy"><figcaption>page 28</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-01.jpg" alt="이전 도면 2026.12.08 page 1" loading="lazy"><figcaption>page 01</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-02.jpg" alt="이전 도면 2026.12.08 page 2" loading="lazy"><figcaption>page 02</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-03.jpg" alt="이전 도면 2026.12.08 page 3" loading="lazy"><figcaption>page 03</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-04.jpg" alt="이전 도면 2026.12.08 page 4" loading="lazy"><figcaption>page 04</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-05.jpg" alt="이전 도면 2026.12.08 page 5" loading="lazy"><figcaption>page 05</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-06.jpg" alt="이전 도면 2026.12.08 page 6" loading="lazy"><figcaption>page 06</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-07.jpg" alt="이전 도면 2026.12.08 page 7" loading="lazy"><figcaption>page 07</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-08.jpg" alt="이전 도면 2026.12.08 page 8" loading="lazy"><figcaption>page 08</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-09.jpg" alt="이전 도면 2026.12.08 page 9" loading="lazy"><figcaption>page 09</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-10.jpg" alt="이전 도면 2026.12.08 page 10" loading="lazy"><figcaption>page 10</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-11.jpg" alt="이전 도면 2026.12.08 page 11" loading="lazy"><figcaption>page 11</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-12.jpg" alt="이전 도면 2026.12.08 page 12" loading="lazy"><figcaption>page 12</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-13.jpg" alt="이전 도면 2026.12.08 page 13" loading="lazy"><figcaption>page 13</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-14.jpg" alt="이전 도면 2026.12.08 page 14" loading="lazy"><figcaption>page 14</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-15.jpg" alt="이전 도면 2026.12.08 page 15" loading="lazy"><figcaption>page 15</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-16.jpg" alt="이전 도면 2026.12.08 page 16" loading="lazy"><figcaption>page 16</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-17.jpg" alt="이전 도면 2026.12.08 page 17" loading="lazy"><figcaption>page 17</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-18.jpg" alt="이전 도면 2026.12.08 page 18" loading="lazy"><figcaption>page 18</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-19.jpg" alt="이전 도면 2026.12.08 page 19" loading="lazy"><figcaption>page 19</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-20.jpg" alt="이전 도면 2026.12.08 page 20" loading="lazy"><figcaption>page 20</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-21.jpg" alt="이전 도면 2026.12.08 page 21" loading="lazy"><figcaption>page 21</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-22.jpg" alt="이전 도면 2026.12.08 page 22" loading="lazy"><figcaption>page 22</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-23.jpg" alt="이전 도면 2026.12.08 page 23" loading="lazy"><figcaption>page 23</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-24.jpg" alt="이전 도면 2026.12.08 page 24" loading="lazy"><figcaption>page 24</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-25.jpg" alt="이전 도면 2026.12.08 page 25" loading="lazy"><figcaption>page 25</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-26.jpg" alt="이전 도면 2026.12.08 page 26" loading="lazy"><figcaption>page 26</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-27.jpg" alt="이전 도면 2026.12.08 page 27" loading="lazy"><figcaption>page 27</figcaption></figure>
+      <figure data-zoom><img src="../assets/img/steps/lundvik-r261208/page-28.jpg" alt="이전 도면 2026.12.08 page 28" loading="lazy"><figcaption>page 28</figcaption></figure>
       </div>
     </section>
 
     <section class="ref-gallery">
-      <h2>📐 구판 전체 도면 (2025-03, PDF)</h2>
-      <p class="ref-gallery-note">각 단계 위 이미지가 작거나 자세히 보고 싶을 때는 아래 페이지를 클릭하여 확대하세요. (구판 기준 총 27 페이지. 언더레일 관련은 위 2026-12 개정 도면을 우선 적용)</p>
+      <h2>이전 도면 (2025.03)</h2>
+      <p class="ref-gallery-note">구판 전용입니다. 신규 레일 체결에 사용하지 마세요.</p>
       <div class="ref-grid">
       <figure data-zoom><img src="../assets/img/steps/lundvik/page-01.jpg" alt="page 1" loading="lazy"><figcaption>page 01</figcaption></figure>
       <figure data-zoom><img src="../assets/img/steps/lundvik/page-02.jpg" alt="page 2" loading="lazy"><figcaption>page 02</figcaption></figure>
@@ -357,19 +391,20 @@
     </section>
 
 
+    </details>
   </div>
 </main>
 
 <footer class="footer">
   <div class="wrap footer-inner">
-    <div>© 오가렌 · 설치가이드 v1.0</div>
+    <div>© 오가렌 · 룬드빅 2026.12.18</div>
     <div><a href="../index.html">← 전체 목록</a></div>
   </div>
 </footer>
 
 
 <div class="lightbox" id="lightbox" role="dialog" aria-label="도면 확대"><button class="lightbox-close" type="button" aria-label="닫기">×</button><div class="lightbox-stage"><img id="lightbox-img" src="" alt="" draggable="false"></div><div class="lightbox-hint">두 번 탭 · 핀치로 확대 &nbsp;|&nbsp; 바깥 탭으로 닫기</div></div>
-<script src="../assets/lightbox.js" defer></script>
-<script src="../assets/field-guide.js" defer></script>
+<script src="../assets/lightbox.js?v=261222" defer></script>
+<script src="../assets/field-guide.js?v=261222" defer></script>
 </body>
 </html>

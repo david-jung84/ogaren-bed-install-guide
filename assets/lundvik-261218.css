@@ -1,0 +1,41 @@
+.lundvik .guide-hero { padding-block: 18px; }
+.lundvik .field-start { text-align: left; padding: 14px; border-radius: 14px; }
+.lundvik .edition-choice { background: transparent; padding: 0; margin-top: 14px; }
+.lundvik .edition-choice > strong { font-size: 1.18rem; color: #143b34; }
+.rail-date { color: #286353; font-size: .93rem; font-weight: 750; }
+.rail-codes { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0 12px; }
+.rail-codes b { font-size: 1rem; line-height: 1.35; color: #123c32; border: 1px solid #86afa1; border-radius: 6px; padding: 4px 7px; background: white; }
+.lundvik .rail-stop, .lundvik .drawing-checks { padding: 12px 14px; border-left: 4px solid #ba3922; background: #fff1e9; color: #68230f; border-radius: 4px 12px 12px 4px; line-height: 1.6; }
+.lundvik .rail-stop strong, .lundvik .drawing-checks strong { color: #912714; font-size: 1.1rem; }
+.lundvik .rail-jump { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin: 12px 0; }
+.lundvik .rail-jump a { display: flex; justify-content: center; align-items: center; border-radius: 9px; padding: 8px 4px; min-height: 48px; background: #205348; color:white; font-weight: 650; font-size: 1rem; line-height: 1.35; margin:0; text-decoration: none; text-align:center; }
+.lundvik .rail-jump a:hover { background: #123a31; }
+.lundvik #rev-261218 .ref-grid { grid-template-columns: repeat(auto-fit,minmax(min(100%,155px),1fr)); gap: 12px; }
+.lundvik .ref-grid img { aspect-ratio: 1.445; object-fit:contain; }
+.lundvik #rev-261218 figcaption { font: inherit; text-align: left; padding: 9px; border-top: 1px solid #dfe7e3; }
+.lundvik figcaption b, .lundvik figcaption small { display:block; color:#1a4137; line-height: 1.45; }
+.lundvik figcaption small { color: #50605c; font-size: .9rem; }
+.lundvik #sheet37, .lundvik #sheet35 { border: 2px solid #a54423; }
+.lundvik #sheet37 figcaption { background:#fff1e9; }
+.lundvik #sheet37 b { color:#912714; }
+.lundvik .rail-archive { margin-top: 30px; }
+.lundvik .rail-archive summary { padding: 16px; font-size: 1.1rem; background:#e8efed; color:#213f36; border-radius: 10px; font-weight:700; cursor:pointer; }
+.lundvik .archive-checks a { display:inline-flex; padding:10px; text-decoration:underline; }
+.lundvik :is([id^="sheet"],#rev-261218,#rail-start,#archive,.drawing-checks,.rail-stop) { scroll-margin-top: 96px; }
+.lundvik #lightbox header { background:#852711; }
+.lundvik .field-nav::before { content:"V2 레일 피스 체결 보류"; color:#942e14; font-weight:750; font-size: .95rem; }
+.lundvik .rail-jump a { -webkit-tap-highlight-color:transparent; }
+.lundvik .field-nav { gap: 3px 12px; }
+.lundvik .field-target { scroll-margin-top: 96px; }
+@media(max-width:420px) {
+  .lundvik .field-start { padding: 10px; }
+  .lundvik .rail-jump a { font-size:.94rem; }
+  .lundvik .rail-codes b { padding:4px; font-size:.94rem; }
+  .lundvik .rail-codes { gap:4px; }
+  .lundvik #rev-261218 .ref-grid { grid-template-columns: repeat(2,minmax(0,1fr)); gap:8px; }
+}
+@media (max-height:480px) and (orientation:landscape) {
+  .lundvik .field-nav { flex-wrap:nowrap; }
+  .lundvik .field-nav select { width: min(62%,420px); }
+}
+@media print { .lundvik .rail-archive { display:none; } }

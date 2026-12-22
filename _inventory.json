@@ -30,13 +30,15 @@
       "note": "2026-06-04 신규 추가. 매트리스 + 토퍼 지퍼 결합형. 2026-08-05 파일 교체 (구: 1CF9gELcnvFJ7xE--VNfRr3IDCPvCxS_U)"
     },
     "lundvik": {
-      "guide_html": "guides/lundvik.html",
-      "drive_file_id": "1BxkD7HwKvS4VKTfBGzRGXlIdyaHUz9Ox",
-      "drive_title": "261208_조립도_룬드빅_신규 언더레일 적용.pdf",
-      "last_modified": "2026-12-09T07:47:57.333Z",
-      "pages": 28,
-      "note": "2026-12-09 신규 언더레일 적용판(261208)으로 교체, 개정 도면 28쪽을 rev-261208 섹션으로 게시. 구판 250331(ID 1TDvsEoX4FP2gFORrXF_StyrczXr5Nraw, 27쪽)은 구판 PDF 버튼과 구판 도면 섹션으로 보존. 같은 폴더의 261125 상품설명서(패킹 포함, ID 12BJYi4YTQy6iBcW0JysnaHxbthZItYV8)는 설치가이드 범위 외로 미게시. 김서희 요청(2026-12-09) 반영."
-    },
+        "guide_html": "guides/lundvik.html",
+        "drive_file_id": "1LatJeFhzx_i3sRaSVW6siWhI59fUdY9R",
+        "drive_title": "261218_룬드빅_부품도&조립도_언더레일 변경.pdf",
+        "last_modified": "2026-12-18T09:38:15.737Z",
+        "pages": 29,
+        "note": "2026-12-22 반영. 인쇄 19~47쪽. 35쪽 변경 공지, 37쪽 V2 체결 기준 확인 전 보류. 이전 이력: 2026-12-09 신규 언더레일 적용판(261208)으로 교체, 개정 도면 28쪽을 rev-261208 섹션으로 게시. 구판 250331(ID 1TDvsEoX4FP2gFORrXF_StyrczXr5Nraw, 27쪽)은 구판 PDF 버튼과 구판 도면 섹션으로 보존. 같은 폴더의 261125 상품설명서(패킹 포함, ID 12BJYi4YTQy6iBcW0JysnaHxbthZItYV8)는 설치가이드 범위 외로 미게시. 김서희 요청(2026-12-09) 반영.",
+        "sha256": "1825aad06f0f6dac103153699849c047d08046b1b4290b5d173a262d02a0c0f6",
+        "md5": "47fc7b656ea447ff56ec1c6e304faf55"
+      },
     "lundvik-low": {
       "guide_html": "guides/lundvik-low.html",
       "drive_file_id": "15Y7U8mvCcKcNO-kblwj6OwrTR6GFYm-m",

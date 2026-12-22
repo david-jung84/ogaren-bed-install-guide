@@ -59,9 +59,8 @@
   let previousOverflow = '';
   let scale = 1, x = 0, y = 0;
   let readingTarget = null;
-  // Only Lundvik currently provides edition-labelled step artwork and gallery checks.
-  const hasReadingRoute = document.querySelector('.steps[data-drawing-edition]') &&
-    document.querySelector('.ref-gallery .drawing-checks');
+  // Never infer a step number from a page number. Use only its enclosing content.
+  const hasReadingRoute = document.querySelector('li.step, .ref-gallery');
   const resume = document.createElement('button');
   resume.type = 'button';
   resume.className = 'drawing-resume';
@@ -89,8 +88,9 @@
   function notesTarget() {
     if (!hasReadingRoute) return null;
     const drawing = drawings[index];
-    return drawing.closest('.steps[data-drawing-edition] li.step') ||
-      drawing.closest('.ref-gallery')?.querySelector('.drawing-checks');
+    const gallery = drawing.closest('.ref-gallery');
+    return drawing.closest('li.step') || gallery?.querySelector('.drawing-checks') ||
+      gallery?.querySelector('.ref-gallery-note') || gallery?.querySelector('h2');
   }
   function openDialog() {
     resume.hidden = true;
@@ -146,7 +146,10 @@
       ? headingText.slice(0, -totalSuffix.length).trimEnd() : headingText;
     const edition = drawing.closest('[data-drawing-edition]')?.dataset.drawingEdition;
     const progress = grid ? (index + 1) + ' / ' + drawings.length + '쪽' : '그림 ' + (index + 1) + ' / ' + drawings.length;
-    title.textContent = (edition ? edition + ' | ' : '') + label + ' (' + progress + ')';
+    const sheet = drawing.closest('#rev-261218 figure');
+    const caption = sheet ? '12.18판 / ' + drawing.alt.replace('V2 체결 보류', 'V2') + ' (PDF ' + progress + ')' :
+      (edition ? edition + ' | ' : '') + label + ' (' + progress + ')';
+    title.textContent = (document.body.classList.contains('lundvik') ? 'V2 레일 피스 체결 보류 / ' : '') + caption;
     image.alt = drawing.alt || label;
     image.src = drawing.currentSrc || drawing.src;
     scale = 1;
@@ -158,7 +161,8 @@
     next.disabled = index === drawings.length - 1;
     const target = notesTarget();
     notes.hidden = !target;
-    notes.textContent = target?.matches('li.step') ? '단계 설명' : '도면 주의사항';
+    notes.textContent = target?.matches('li.step') ? '단계 설명' :
+      target?.matches('.drawing-checks') ? '도면 주의사항' : '도면 안내';
   }
   function turn(direction) {
     const target = index + direction;
@@ -188,6 +192,15 @@
         event.preventDefault();
         open();
       }
+    });
+  }
+  for (const link of document.querySelectorAll('a[data-sheet]')) {
+    link.addEventListener('click', event => {
+      const sheet = document.getElementById('sheet' + link.dataset.sheet);
+      if (!sheet || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      sheet.click();
+      opener = link;
     });
   }
   closeButton.addEventListener('click', () => dialog.close());
