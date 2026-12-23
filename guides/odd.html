@@ -76,6 +76,26 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
 @media(min-width:670px){.odd-links {grid-template-columns:repeat(2,minmax(0,1fr))}.chapters>div {grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media print {.odd-links,.odd-film video,.chapters,.odd-tools,.field-nav,.mast {display:none}}
 
+.draw-links .wide {grid-column:1/-1}
+.ordered {display:grid;grid-template-columns:minmax(0,1fr);gap:14px}
+.ordered>.ref-grid {display:contents}
+.ordered figure {scroll-margin-top:72px;align-self:start}
+.ordered .ref-grid figcaption {text-align:left;color:#133e32;background:#e9f3ed;font-size:1.08rem;padding:12px}
+.check,.review-note {display:block;background:var(--cream);color:var(--rust);padding:10px;margin:6px 0 0;line-height:1.5;font-size:1rem}
+.photo-set {grid-column:1/-1;background:#fff;border:1px solid var(--stroke);border-radius:12px;padding:12px}
+.photo-set h3 {font-size:1.12rem;margin:0 0 10px;color:var(--deep)}
+.photo-set p {margin:4px 0 10px;font-size:1rem}
+.photo-set a {min-height:44px;display:flex;align-items:center;color:var(--deep);text-decoration:underline;font-weight:700}
+.frames {display:grid;gap:8px}
+.frames .step-img {width:100%;display:block;margin:0;aspect-ratio:16/9;height:auto;border-radius:8px;cursor:zoom-in}
+.map a:not(.to-stills){flex-direction:row;align-items:center;justify-content:space-between}
+.map span {font-size:.96rem}
+.map .to-stills {background:#eaf3ed}
+#lightbox header strong[data-hold]::before {content:attr(data-hold);background:#ffe2b3;color:#7f2100;border-radius:5px;padding:2px 5px;margin-right:6px;font-weight:750}
+#lightbox header strong[data-hold] {line-height:1.4;white-space:normal;max-height:none;overflow:visible}
+@media (min-width:620px){.ordered,.frames {grid-template-columns:repeat(2,minmax(0,1fr))}.frames>div:only-child{grid-column:1/-1}}
+@media print {.ordered,.frames {display:grid;grid-template-columns:1fr 1fr}.photo-set {break-inside:avoid}}
+
 </style>
 </head>
 <body>
@@ -90,18 +110,18 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
         <div><dt>사이드 패널 핀조명</dt><dd><i class="white"></i>흰색 <b>12V</b></dd></div>
         <div class="hold"><dt>USB 충전</dt><dd>담당자 확인 후 연결</dd></div>
       </dl>
-      <p>영상과 조립도 2~3쪽의 전압 표기가 다릅니다. 담당자에게 확인하기 전에는 USB를 연결하지 마세요.</p>
+      <p>조립도 20~21쪽에는 USB용 전압이 따로 없습니다. 확인 전에는 USB를 연결하지 마세요.</p>
     </div>
     <nav class="odd-links" aria-label="오드 조립 영상 선택">
       <a href="#bar"><span><b>매립바 조립 영상</b>헤드보드 LED와 터치스위치</span><small>1:57<em>46.5 MB</em></small></a>
       <a href="#pin"><span><b>핀조명 조립 영상</b>사이드 패널과 매립바 연결</span><small>1:37<em>40.9 MB</em></small></a>
     </nav>
-    <nav class="draw-links" aria-label="도면 목록">
-      <a href="#doc-1">조립도 <span>19쪽</span></a>
+    <nav class="draw-links" aria-label="도면 목록"><a class="wide" href="#assembly-4">조명 라벨 색상표 보기 (4쪽)</a>
+      <a href="#doc-1">조립도 <span>25쪽</span></a>
       <a href="#doc-2">부품도 <span>29쪽</span></a>
     </nav>
     <div class="edition-choice">
-      <p>이 가이드의 조립도는 19쪽입니다. 받은 도면과 쪽수나 그림이 다르면 작업 전에 담당자에게 제품 옵션과 부품이 맞는지 확인하세요.</p>
+      <p><b>12월 15일 조립도 / 25쪽</b><br>17쪽 평철 볼트는 규격 확인 전 체결을 멈추세요. 받은 도면과 쪽수나 그림이 다르면 작업 전에 담당자에게 제품 옵션과 부품이 맞는지 확인하세요.</p>
     </div>
   </div>
 </header>
@@ -131,7 +151,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
   <div class="map">
     <h3>조립도와 함께 보기</h3>
     <p>도면을 연 뒤 ‘확대’를 누르세요. 닫으면 보던 영상으로 돌아옵니다.</p>
-    <a href="#assembly-11"><b>전선 연결 11쪽 보기</b><span>조립도 STEP 2에서 찾으세요.<br>매립바(영상 STEP 4)는 3번<br>터치스위치(영상 STEP 5)는 4번과 5번<br>전원(영상 STEP 6)은 6번</span></a>
+    <a href="#assembly-10"><b>매립바 10쪽 보기</b><span>STEP 4</span></a><a href="#assembly-11"><b>터치스위치 11쪽 보기</b><span>STEP 5</span></a><a href="#assembly-12"><b>전원과 점등 확인 12쪽 보기</b><span>STEP 6</span></a><a class="to-stills" href="#photos-10"><b>설치 순서대로 사진 보기 ↓</b></a>
   </div>
   <div class="odd-tools">
     <a href="../assets/video/odd/bar-v8.mp4" target="_blank" rel="noopener" aria-label="헤드보드 LED 매립바 조립 영상만 새 창에서 열기">영상만 열기</a>
@@ -163,35 +183,45 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
   <div class="map">
     <h3>조립도와 함께 보기</h3>
     <p>도면을 연 뒤 ‘확대’를 누르세요. 닫으면 보던 영상으로 돌아옵니다.</p>
-    <a href="#assembly-8"><b>핀조명 8쪽 보기</b><span>영상과 조립도 모두 STEP 1입니다.</span></a><a href="#assembly-11"><b>전선 연결 11쪽 보기</b><span>영상 STEP 4와 6은 조립도 STEP 2의 3번과 6번입니다.</span></a>
+    <a href="#assembly-5"><b>핀조명 5쪽 보기</b><span>STEP 1</span></a><a href="#assembly-10"><b>매립바 10쪽 보기</b><span>STEP 4</span></a><a href="#assembly-12"><b>전원과 점등 확인 12쪽 보기</b><span>STEP 6</span></a><a class="to-stills" href="#photos-5"><b>설치 순서대로 사진 보기 ↓</b></a>
   </div>
   <div class="odd-tools">
     <a href="../assets/video/odd/pin-v8.mp4" target="_blank" rel="noopener" aria-label="사이드 패널 핀조명 조립 영상만 새 창에서 열기">영상만 열기</a>
     <a href="#lighting">영상 목록으로 ↑</a>
   </div>
 </section>
-<section id="doc-1"><h2>조립도</h2><p>가지고 계신 도면과 쪽수나 그림이 다르면 작업 전에 담당자에게 확인하세요.</p><nav class="draw-links" aria-label="조명 도면 바로가기"><a href="#assembly-8">핀조명 8쪽</a><a href="#assembly-11">전선 연결 11쪽</a></nav><p>오드_조립도_261029.pdf / 19쪽</p><p><a href="https://drive.google.com/file/d/1WPsKz7RNVdnBebn47hvwRtXqk6bbzJka/view">조립도 원본 열기 (적용 여부 확인 필요)</a></p><div class="ref-grid">
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/01.jpg" alt="조립도 1쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 1쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/02.jpg" alt="조립도 2쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 2쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/03.jpg" alt="조립도 3쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 3쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/04.jpg" alt="조립도 4쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 4쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/05.jpg" alt="조립도 5쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 5쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/06.jpg" alt="조립도 6쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 6쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/07.jpg" alt="조립도 7쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 7쪽</figcaption></figure>
-<figure id="assembly-8" data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/08.jpg" alt="조립도 8쪽 / 핀조명 설치" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 8쪽 / 핀조명 설치</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/09.jpg" alt="조립도 9쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 9쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/10.jpg" alt="조립도 10쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 10쪽</figcaption></figure>
-<figure id="assembly-11" data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/11.jpg" alt="조립도 11쪽 / 매립바와 터치스위치 연결" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 11쪽 / 매립바와 터치스위치 연결</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/12.jpg" alt="조립도 12쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 12쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/13.jpg" alt="조립도 13쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 13쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/14.jpg" alt="조립도 14쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 14쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/15.jpg" alt="조립도 15쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 15쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/16.jpg" alt="조립도 16쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 16쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/17.jpg" alt="조립도 17쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 17쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/18.jpg" alt="조립도 18쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 18쪽</figcaption></figure>
-<figure data-zoom><img src="../assets/img/approved/odd/afeb45be4ee6/19.jpg" alt="조립도 19쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>조립도 19쪽</figcaption></figure>
-</div></section>
-<section id="doc-2"><h2>부품도</h2><p>오드_부품도_261029.pdf / 29쪽</p><p><a href="https://drive.google.com/file/d/12FMcZ8XPa40_BEl18DWjm8lIMi6u_vgS/view">Drive 원본 열기</a></p><div class="ref-grid">
+<section id="doc-1"><h2>조립도 (12월 15일)</h2>
+<p>오드_조립도_261215.pdf / 25쪽</p>
+<p>도면과 사진을 누르면 확대됩니다. 단계별 사진은 영상에서 가져온 현장 참고용입니다.</p>
+<nav class="draw-links" aria-label="설치 단계 선택"><a href="#photos-5">핀조명 사진</a><a href="#photos-10">매립바 사진</a><a href="#photos-11">스위치 사진</a><a href="#photos-12">점등 확인 사진</a></nav>
+<p class="review-note">USB 충전용 어댑터와 17쪽 평철 볼트는 담당자에게 확인한 뒤 작업하세요.</p>
+<p><a href="https://drive.google.com/file/d/1unsB4Ka1jfL3UBWlEXoZIR3kW0Vu8qfV/view?usp=drivesdk">12월 15일 조립도 원본 열기 (접근 권한 필요)</a></p>
+<div class="ordered"><div class="ref-grid"><figure data-zoom id="assembly-1" style="order:2"><figcaption>1쪽 / 표지</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/01.jpg" width="2000" height="1414" loading="lazy" alt="조립도 1쪽 표지"></figure>
+<figure data-zoom id="assembly-2" style="order:4"><figcaption>2쪽 / 전체 순서 요약 (상세 단계 번호와 다름)</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/02.jpg" width="2000" height="1414" loading="lazy" alt="조립도 2쪽 전체 순서 요약 (상세 단계 번호와 다름)"></figure>
+<figure data-zoom id="assembly-3" style="order:6"><figcaption>3쪽 / STEP 0 설치 공간 확인</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/03.jpg" width="2000" height="1414" loading="lazy" alt="조립도 3쪽 STEP 0 설치 공간 확인"></figure>
+<figure data-zoom id="assembly-4" style="order:8"><figcaption>4쪽 / STEP 0 조명 라벨 색상표<span class="check">빨강과 파랑은 조명용 표시입니다. 이 표에는 USB 충전용 기준이 없습니다.</span></figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/04.jpg" width="2000" height="1414" loading="lazy" alt="조립도 4쪽 STEP 0 조명 라벨 색상표"></figure>
+<figure data-zoom id="assembly-5" style="order:10"><figcaption>5쪽 / STEP 1 핀조명 방향과 작동 확인</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/05.jpg" width="2000" height="1414" loading="lazy" alt="조립도 5쪽 STEP 1 핀조명 방향과 작동 확인"></figure>
+<figure data-zoom id="assembly-6" style="order:12"><figcaption>6쪽 / STEP 1 선반 조립</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/06.jpg" width="2000" height="1414" loading="lazy" alt="조립도 6쪽 STEP 1 선반 조립"></figure>
+<figure data-zoom id="assembly-7" style="order:14"><figcaption>7쪽 / STEP 1 서랍 조립</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/07.jpg" width="2000" height="1414" loading="lazy" alt="조립도 7쪽 STEP 1 서랍 조립"></figure>
+<figure data-zoom id="assembly-panel" style="order:16"><figcaption>8쪽 / STEP 2 고객과 터치스위치 위치 정하기</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/08.jpg" width="2000" height="1414" loading="lazy" alt="조립도 8쪽 STEP 2 고객과 터치스위치 위치 정하기"></figure>
+<figure data-zoom id="assembly-9" style="order:18"><figcaption>9쪽 / STEP 3 패널 브래킷</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/09.jpg" width="2000" height="1414" loading="lazy" alt="조립도 9쪽 STEP 3 패널 브래킷"></figure>
+<figure data-zoom id="assembly-10" style="order:20"><figcaption>10쪽 / STEP 4 매립바 연결</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/10.jpg" width="2000" height="1414" loading="lazy" alt="조립도 10쪽 STEP 4 매립바 연결"></figure>
+<figure data-zoom id="assembly-11" style="order:22"><figcaption>11쪽 / STEP 5 터치스위치 연결<span class="check">도면의 왼쪽 표기와 영상의 뒷면 기준을 구분하세요. 방향이 불분명하면 연결 전에 확인하세요.</span></figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/11.jpg" width="2000" height="1414" loading="lazy" alt="조립도 11쪽 STEP 5 터치스위치 연결"></figure>
+<figure data-zoom id="assembly-12" style="order:24"><figcaption>12쪽 / STEP 6 전원과 점등 확인</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/12.jpg" width="2000" height="1414" loading="lazy" alt="조립도 12쪽 STEP 6 전원과 점등 확인"></figure>
+<figure data-zoom id="assembly-13" style="order:26"><figcaption>13쪽 / STEP 7 프레임 조립</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/13.jpg" width="2000" height="1414" loading="lazy" alt="조립도 13쪽 STEP 7 프레임 조립"></figure>
+<figure data-zoom id="assembly-14" style="order:28"><figcaption>14쪽 / STEP 8 풋보드 쪽 가로다리 방향</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/14.jpg" width="2000" height="1414" loading="lazy" alt="조립도 14쪽 STEP 8 풋보드 쪽 가로다리 방향"></figure>
+<figure data-zoom id="assembly-15" style="order:30"><figcaption>15쪽 / STEP 9 헤드 패널과 프레임</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/15.jpg" width="2000" height="1414" loading="lazy" alt="조립도 15쪽 STEP 9 헤드 패널과 프레임"></figure>
+<figure data-zoom id="assembly-16" style="order:32"><figcaption>16쪽 / STEP 10 상판 조립</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/16.jpg" width="2000" height="1414" loading="lazy" alt="조립도 16쪽 STEP 10 상판 조립"></figure>
+<figure data-zoom id="assembly-17" style="order:34"><figcaption>17쪽 / STEP 11 평철 체결 전 확인<span class="check">규격 확인 전 체결 금지. 조립도에는 M6×35 8개, 기존 부품도 13, 15, 17쪽에는 평철과 함께 M6×15 8개가 적혀 있습니다. 담당자에게 확인하세요.</span></figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/17.jpg" width="2000" height="1414" loading="lazy" alt="조립도 17쪽 STEP 11 평철 체결 전 확인"></figure>
+<figure data-zoom id="assembly-18" style="order:36"><figcaption>18쪽 / STEP 12 풋보드 조립</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/18.jpg" width="2000" height="1414" loading="lazy" alt="조립도 18쪽 STEP 12 풋보드 조립"></figure>
+<figure data-zoom id="assembly-19" style="order:38"><figcaption>19쪽 / STEP 13 풋보드 브래킷과 모서리 가드</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/19.jpg" width="2000" height="1414" loading="lazy" alt="조립도 19쪽 STEP 13 풋보드 브래킷과 모서리 가드"></figure>
+<figure data-zoom id="assembly-20" style="order:40"><figcaption>20쪽 / 580 서랍형 부품표<span class="check">USB용 전압 확인 전 연결 금지</span></figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/20.jpg" width="2000" height="1414" loading="lazy" alt="조립도 20쪽 580 서랍형 부품표"></figure>
+<figure data-zoom id="assembly-21" style="order:42"><figcaption>21쪽 / 480 선반형 부품표<span class="check">USB용 전압 확인 전 연결 금지</span></figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/21.jpg" width="2000" height="1414" loading="lazy" alt="조립도 21쪽 480 선반형 부품표"></figure>
+<figure data-zoom id="assembly-22" style="order:44"><figcaption>22쪽 / SS 프레임 부품표</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/22.jpg" width="2000" height="1414" loading="lazy" alt="조립도 22쪽 SS 프레임 부품표"></figure>
+<figure data-zoom id="assembly-23" style="order:46"><figcaption>23쪽 / QK 프레임 부품표</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/23.jpg" width="2000" height="1414" loading="lazy" alt="조립도 23쪽 QK 프레임 부품표"></figure>
+<figure data-zoom id="assembly-24" style="order:48"><figcaption>24쪽 / LK 프레임 부품표</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/24.jpg" width="2000" height="1414" loading="lazy" alt="조립도 24쪽 LK 프레임 부품표"></figure>
+<figure data-zoom id="assembly-25" style="order:50"><figcaption>25쪽 / 끝 표지</figcaption><img src="../assets/img/approved/odd/d2ea36ad2aa2/25.jpg" width="2000" height="1414" loading="lazy" alt="조립도 25쪽 끝 표지"></figure>
+</div><div class="photo-set" id="photos-5" style="order:11"><h3>STEP 1 핀조명 방향과 작동 확인 사진</h3><span id="assembly-8"></span><div class="frames"><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/pin22.jpg" width="1280" height="720" loading="lazy" alt="받침판 화살표 방향"><p>받침판 화살표 방향 (0:22)</p></div><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/pin26.jpg" width="1280" height="720" loading="lazy" alt="핀조명 전선을 패널 구멍으로 넣기"><p>핀조명 전선을 패널 구멍으로 넣기 (0:26)</p></div><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/pin35.jpg" width="1280" height="720" loading="lazy" alt="핀조명 전선에 흰색 12V 어댑터 연결"><p>핀조명 전선에 흰색 12V 어댑터 연결 (0:35)</p></div></div><a href="#pin">핀조명 영상으로 ↑</a></div><div class="photo-set" id="photos-10" style="order:21"><h3>STEP 4 매립바 연결 사진</h3><div class="frames"><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar15.jpg" width="1280" height="720" loading="lazy" alt="헤드보드 뒷면의 매립바 전선"><p>헤드보드 뒷면의 매립바 전선 (0:15)</p></div><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar19.jpg" width="1280" height="720" loading="lazy" alt="양쪽 전선의 연결부"><p>양쪽 전선의 연결부 (0:19)</p></div><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar26.jpg" width="1280" height="720" loading="lazy" alt="뒷면에서 본 왼쪽 끝 전선"><p>뒷면에서 본 왼쪽 끝 전선 (0:26)</p></div></div><a href="#bar">매립바 영상으로 ↑</a></div><div class="photo-set" id="photos-11" style="order:23"><h3>STEP 5 터치스위치 연결 사진</h3><p>영상은 헤드보드 뒤에서 촬영했습니다. 사진 속 오른쪽 끝과 비워 둔 왼쪽 끝을 구분하세요. 도면과 방향이 다르게 보이면 현장 담당자에게 먼저 확인하세요.</p><div class="frames"><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar31.jpg" width="1280" height="720" loading="lazy" alt="터치스위치의 두 갈래 전선"><p>터치스위치의 두 갈래 전선 (0:31)</p></div><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar60.jpg" width="1280" height="720" loading="lazy" alt="뒤에서 본 전체 배선"><p>뒤에서 본 전체 배선 (1:00)<span class="check">USB 연결 보류. 사진에 나온 USB용 어댑터는 담당자 확인 전에 꽂지 마세요.</span></p></div></div><a href="#bar">매립바 영상으로 ↑</a></div><div class="photo-set" id="photos-12" style="order:25"><h3>STEP 6 전원과 점등 확인 사진</h3><div class="frames"><div><img class="step-img" src="../assets/img/approved/odd/d2ea36ad2aa2/bar85.jpg" width="1280" height="720" loading="lazy" alt="터치스위치 점등 확인"><p>터치스위치 점등 확인 (1:25)</p></div></div><a href="#bar">매립바 영상으로 ↑</a></div></div></section><section id="doc-2"><h2>부품도</h2><p>오드_부품도_261029.pdf / 29쪽</p><p class="review-note">10월 29일 기준입니다. 12월 15일 조립도와 구성이나 수량이 다르면 담당자에게 확인하세요. 특히 평철 볼트는 확인 전 체결하지 마세요.</p><p><a href="https://drive.google.com/file/d/12FMcZ8XPa40_BEl18DWjm8lIMi6u_vgS/view">부품도 원본 열기 (접근 권한 필요)</a></p><div class="ref-grid">
 <figure data-zoom><img src="../assets/img/approved/odd/99bb713d640c/01.jpg" alt="부품도 1쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>부품도 1쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/99bb713d640c/02.jpg" alt="부품도 2쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>부품도 2쪽</figcaption></figure>
 <figure data-zoom><img src="../assets/img/approved/odd/99bb713d640c/03.jpg" alt="부품도 3쪽" width="2000" height="1414" style="max-width:100%;height:auto" loading="lazy"><figcaption>부품도 3쪽</figcaption></figure>
@@ -266,7 +296,7 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
     }
     chapters.hidden = false;
   }
-  for (const link of document.querySelectorAll('.map a,.guide-body .draw-links a')) {
+  for (const link of document.querySelectorAll('.map a:not(.to-stills),.draw-links a[href^="#assembly-"]')) {
     link.addEventListener('click', event => {
       const sheet = document.querySelector(link.hash);
       if (event.ctrlKey || event.metaKey || sheet?.getAttribute('aria-haspopup') !== 'dialog') return;
@@ -286,6 +316,27 @@ a:focus-visible,button:focus-visible,summary:focus-visible {outline:3px solid #b
     });
   }
   document.addEventListener('DOMContentLoaded', () => {
+    const img = document.getElementById('lightbox-img');
+    const heading = document.querySelector('#lightbox header strong');
+    if(img && heading){
+      const mark = () => {
+        const file = img.getAttribute('src') || '';
+        const page = Number(file.match(/\/(\d+)\.jpg$/)?.[1]);
+        let caution = '';
+        if(file.includes('d2ea36ad2aa2/')){
+          if([4,20,21].includes(page)) caution = 'USB 연결 보류';
+          if(file.endsWith('/bar60.jpg')) caution = 'USB 연결 보류';
+          if(page === 17) caution = '평철 체결 보류';
+          if(page === 11) caution = '방향 확인';
+        }
+        if(file.includes('99bb713d640c/') && [13,15,17].includes(page)) caution = '평철 체결 보류';
+        if(caution) heading.dataset.hold=caution;
+        else delete heading.dataset.hold;
+      };
+      new MutationObserver(mark).observe(img,{attributes:true,attributeFilter:['src']});
+      mark();
+    }
+
     const nav = document.querySelector('.field-nav');
     if (nav) {
       const select = nav.querySelector('select');
